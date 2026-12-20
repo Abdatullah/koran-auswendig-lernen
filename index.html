@@ -9,16 +9,17 @@
   <link href="https://googleapis.com" rel="stylesheet">
   <style>
     :root {
-      --bg-ivory: #F6F1EC;
-      --bg-ivory-glass: rgba(246, 241, 236, 0.92);
-      --sand-mist: #E7DDD3;
-      --warm-taupe: #B39680;
-      --caramel-highlight: #C9AD96;
-      --cedar-brown: #8C6D56;
-      --umber-brown: #684E3B;
-      --espresso-deep: #433022;
-      --border-soft: rgba(104, 78, 59, 0.22);
-      --shadow-soft: 0 10px 30px rgba(67, 48, 34, 0.08);
+      --bg-ivory: #EEECE3;
+      --bg-ivory-glass: rgba(238, 236, 227, 0.92);
+      --sage-mist: #D7DED4;
+      --sage-green: #8FA18A;
+      --sage-highlight: #A8C69F;
+      --moss-green: #6E7F6A;
+      --forest-sage: #4F5C4E;
+      --forest-deep: #384337;
+      --soft-brown: #8C6D56;
+      --border-soft: rgba(79, 92, 78, 0.22);
+      --shadow-soft: 0 10px 30px rgba(56, 67, 55, 0.08);
       --arabic-size: 28px;
       --latin-size: 16px;
     }
@@ -27,12 +28,12 @@
 
     body {
       font-family: 'Playfair Display', Georgia, serif;
-      color: var(--umber-brown);
+      color: var(--forest-sage);
       background-color: var(--bg-ivory);
       background-image:
-        radial-gradient(circle at 15% 20%, rgba(179, 150, 128, 0.18) 0%, transparent 45%),
-        radial-gradient(circle at 85% 80%, rgba(140, 109, 86, 0.14) 0%, transparent 50%),
-        linear-gradient(to bottom, rgba(246, 241, 236, 0.93), rgba(246, 241, 236, 0.98));
+        radial-gradient(circle at 15% 20%, rgba(143, 161, 138, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(110, 127, 106, 0.14) 0%, transparent 50%),
+        linear-gradient(to bottom, rgba(238, 236, 227, 0.92), rgba(238, 236, 227, 0.97));
       min-height: 100vh;
       line-height: 1.65;
     }
@@ -43,7 +44,7 @@
       text-align: right;
       line-height: 2.35;
       font-size: var(--arabic-size);
-      color: var(--espresso-deep);
+      color: var(--forest-deep);
     }
 
     .menu-btn {
@@ -70,14 +71,14 @@
       display: block;
       width: 20px;
       height: 2px;
-      background: var(--umber-brown);
+      background: var(--forest-sage);
       border-radius: 2px;
     }
 
     .drawer-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(67, 48, 34, 0.35);
+      background: rgba(56, 67, 55, 0.35);
       backdrop-filter: blur(3px);
       z-index: 1002;
       opacity: 0;
@@ -98,7 +99,7 @@
       padding: 32px 24px;
       transform: translateX(-100%);
       transition: transform 0.3s ease;
-      box-shadow: 12px 0 40px rgba(67, 48, 34, 0.14);
+      box-shadow: 12px 0 40px rgba(56, 67, 55, 0.14);
     }
 
     .drawer.open { transform: translateX(0); }
@@ -116,14 +117,14 @@
       font-family: 'Cinzel', serif;
       font-size: 1.25rem;
       font-weight: 700;
-      color: var(--espresso-deep);
+      color: var(--forest-deep);
     }
 
     .drawer-close {
       background: none;
       border: none;
       font-size: 1.6rem;
-      color: var(--umber-brown);
+      color: var(--forest-sage);
       cursor: pointer;
       padding: 4px 8px;
     }
@@ -139,13 +140,12 @@
       font-family: 'Cinzel', serif;
       font-size: 0.95rem;
       font-weight: 600;
-      color: var(--umber-brown);
+      color: var(--forest-sage);
       cursor: pointer;
-      transition: background 0.2s ease, color 0.2s ease;
     }
 
-    .nav-item:hover { background: var(--sand-mist); color: var(--espresso-deep); }
-    .nav-item.active { background: var(--cedar-brown); color: var(--bg-ivory); }
+    .nav-item:hover { background: var(--sage-mist); color: var(--forest-deep); }
+    .nav-item.active { background: var(--sage-green); color: var(--bg-ivory); }
 
     .container { max-width: 980px; margin: 0 auto; padding: 84px 20px 80px; }
 
@@ -154,14 +154,14 @@
     .home-hero-bg {
       position: relative;
       border-radius: 26px;
-      padding: 52px 22px 46px;
+      padding: 48px 22px 44px;
       margin-bottom: 34px;
       overflow: hidden;
       border: 1px solid var(--border-soft);
       box-shadow: var(--shadow-soft);
       background-image:
-        linear-gradient(to bottom, rgba(246, 241, 236, 0.72), rgba(246, 241, 236, 0.90)),
-        url('bg.jpg');
+        linear-gradient(to bottom, rgba(238, 236, 227, 0.72), rgba(238, 236, 227, 0.88)),
+        url('https://unsplash.com');
       background-size: cover;
       background-position: center;
     }
@@ -172,7 +172,7 @@
       font-family: 'Cinzel', serif;
       font-size: clamp(2.5rem, 6vw, 4rem);
       font-weight: 700;
-      color: var(--espresso-deep);
+      color: var(--forest-deep);
       letter-spacing: 0.08em;
       text-transform: uppercase;
       margin-bottom: 24px;
@@ -181,13 +181,12 @@
       box-shadow: none;
       display: block;
       cursor: default;
-      user-select: text;
     }
 
     .hero-verse-box {
       max-width: 720px;
       margin: 0 auto;
-      background: rgba(246, 241, 236, 0.88);
+      background: rgba(238, 236, 227, 0.88);
       backdrop-filter: blur(8px);
       border: 1px solid var(--border-soft);
       border-radius: 18px;
@@ -198,15 +197,15 @@
     .hero-verse-arabic {
       font-family: 'Amiri Quran', 'Amiri', serif;
       font-size: clamp(1.7rem, 3.5vw, 2.3rem);
-      color: var(--espresso-deep);
+      color: var(--forest-deep);
       direction: rtl;
       margin-bottom: 10px;
       line-height: 2;
     }
 
-    .hero-verse-translit { font-style: italic; font-size: 1.05rem; color: var(--cedar-brown); margin-bottom: 8px; }
-    .hero-verse-trans { font-size: 1.02rem; color: var(--umber-brown); }
-    .hero-verse-ref { display: inline-block; margin-top: 8px; font-size: 0.85rem; color: var(--cedar-brown); }
+    .hero-verse-translit { font-style: italic; font-size: 1.05rem; color: var(--moss-green); margin-bottom: 8px; }
+    .hero-verse-trans { font-size: 1.02rem; color: var(--forest-sage); }
+    .hero-verse-ref { display: inline-block; margin-top: 8px; font-size: 0.85rem; color: var(--moss-green); }
 
     .search-wrap { max-width: 520px; margin: 0 auto 26px; }
 
@@ -218,16 +217,16 @@
       background: var(--bg-ivory-glass);
       font-family: 'Playfair Display', Georgia, serif;
       font-size: 0.98rem;
-      color: var(--espresso-deep);
+      color: var(--forest-deep);
       outline: none;
     }
 
     .surah-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
 
     .surah-btn {
-      background: var(--warm-taupe);
+      background: var(--sage-green);
       color: var(--bg-ivory);
-      border: 1px solid rgba(104, 78, 59, 0.18);
+      border: 1px solid rgba(79, 92, 78, 0.18);
       border-radius: 14px;
       padding: 18px 14px;
       text-align: center;
@@ -241,14 +240,14 @@
       transition: background 0.2s ease, transform 0.2s ease;
     }
 
-    .surah-btn:hover { background: var(--cedar-brown); transform: translateY(-2px); }
-    .surah-btn.completed { background: var(--umber-brown); }
+    .surah-btn:hover { background: var(--moss-green); transform: translateY(-2px); }
+    .surah-btn.completed { background: var(--forest-sage); }
 
-    .surah-num { position: absolute; top: 9px; left: 12px; font-size: 0.78rem; opacity: 0.9; }
+    .surah-num { position: absolute; top: 9px; left: 12px; font-size: 0.78rem; opacity: 0.88; }
     .surah-done-badge { position: absolute; top: 9px; right: 12px; font-size: 0.88rem; }
 
     .surah-latin { font-family: 'Cinzel', serif; font-weight: 700; font-size: clamp(0.92rem, 1.8vw, 1.15rem); letter-spacing: 0.03em; }
-    .surah-german { font-family: 'Cinzel', serif; font-size: clamp(0.75rem, 1.3vw, 0.86rem); opacity: 0.94; margin-top: 4px; }
+    .surah-german { font-family: 'Cinzel', serif; font-size: clamp(0.75rem, 1.3vw, 0.86rem); opacity: 0.92; margin-top: 4px; }
 
     .back-btn {
       display: inline-flex;
@@ -256,7 +255,7 @@
       gap: 8px;
       background: var(--bg-ivory-glass);
       border: 1px solid var(--border-soft);
-      color: var(--umber-brown);
+      color: var(--forest-sage);
       padding: 10px 18px;
       border-radius: 12px;
       font-family: 'Cinzel', serif;
@@ -276,12 +275,12 @@
       box-shadow: var(--shadow-soft);
     }
 
-    .surah-header-title { font-family: 'Cinzel', serif; font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 700; color: var(--espresso-deep); }
-    .surah-header-sub { font-family: 'Cinzel', serif; font-size: 1rem; color: var(--cedar-brown); margin-top: 6px; }
+    .surah-header-title { font-family: 'Cinzel', serif; font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 700; color: var(--forest-deep); }
+    .surah-header-sub { font-family: 'Cinzel', serif; font-size: 1rem; color: var(--moss-green); margin-top: 6px; }
 
     .basmalah-block { margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--border-soft); }
-    .basmalah-arabic { font-family: 'Amiri Quran', 'Amiri', serif; font-size: clamp(1.8rem, 4vw, 2.4rem); color: var(--espresso-deep); direction: rtl; line-height: 2; }
-    .basmalah-translit { font-style: italic; font-size: 1rem; color: var(--cedar-brown); }
+    .basmalah-arabic { font-family: 'Amiri Quran', 'Amiri', serif; font-size: clamp(1.8rem, 4vw, 2.4rem); color: var(--forest-deep); direction: rtl; line-height: 2; }
+    .basmalah-translit { font-style: italic; font-size: 1rem; color: var(--moss-green); }
 
     .ayah-card {
       background: var(--bg-ivory-glass);
@@ -292,19 +291,19 @@
       box-shadow: var(--shadow-soft);
     }
 
-    .ayah-card.playing-card { border-color: var(--cedar-brown); box-shadow: 0 10px 30px rgba(140, 109, 86, 0.25); }
-    .ayah-card.memorized { border-color: var(--warm-taupe); background: rgba(231, 221, 211, 0.55); }
+    .ayah-card.playing-card { border-color: var(--sage-highlight); box-shadow: 0 10px 30px rgba(143, 161, 138, 0.25); }
+    .ayah-card.memorized { border-color: var(--sage-green); background: rgba(215, 222, 212, 0.48); }
 
     .ayah-top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 10px; }
     .ayah-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
-    .ayah-badge { font-family: 'Cinzel', serif; font-size: 0.85rem; font-weight: 700; color: var(--umber-brown); background: var(--sand-mist); padding: 5px 12px; border-radius: 10px; }
+    .ayah-badge { font-family: 'Cinzel', serif; font-size: 0.85rem; font-weight: 700; color: var(--forest-sage); background: var(--sage-mist); padding: 5px 12px; border-radius: 10px; }
 
     .icon-pill-btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: var(--cedar-brown);
+      background: var(--sage-green);
       color: var(--bg-ivory);
       border: none;
       border-radius: 10px;
@@ -312,17 +311,15 @@
       font-family: 'Playfair Display', Georgia, serif;
       font-size: 0.88rem;
       cursor: pointer;
-      transition: background 0.2s ease;
     }
 
-    .icon-pill-btn:hover { background: var(--umber-brown); }
-    .icon-pill-btn.active { background: var(--espresso-deep); }
+    .icon-pill-btn.active { background: var(--forest-deep); }
 
     .check-circle-btn {
       width: 32px;
       height: 32px;
       border-radius: 50%;
-      border: 2px solid var(--umber-brown);
+      border: 2px solid var(--forest-sage);
       background: transparent;
       color: transparent;
       display: flex;
@@ -332,25 +329,19 @@
       font-size: 0.95rem;
     }
 
-    .check-circle-btn.checked { background: var(--cedar-brown); border-color: var(--cedar-brown); color: var(--bg-ivory); }
+    .check-circle-btn.checked { background: var(--sage-green); border-color: var(--sage-green); color: var(--bg-ivory); }
 
-    .ayah-translit { font-style: italic; font-size: var(--latin-size); color: var(--cedar-brown); margin-top: 12px; }
-    .ayah-trans { font-size: var(--latin-size); color: var(--umber-brown); margin-top: 8px; }
+    .ayah-translit { font-style: italic; font-size: var(--latin-size); color: var(--moss-green); margin-top: 12px; }
+    .ayah-trans { font-size: var(--latin-size); color: var(--forest-sage); margin-top: 8px; }
     .hidden-element { display: none !important; }
 
-    /* Wort-für-Wort Accordion */
-    .wbw-toggle-wrap {
-      margin-top: 14px;
-      padding-top: 12px;
-      border-top: 1px dashed var(--border-soft);
-    }
-
+    .wbw-toggle-wrap { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--border-soft); }
     .wbw-toggle-btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: var(--sand-mist);
-      color: var(--espresso-deep);
+      background: var(--sage-mist);
+      color: var(--forest-deep);
       border: 1px solid var(--border-soft);
       border-radius: 10px;
       padding: 6px 14px;
@@ -358,15 +349,11 @@
       font-size: 0.82rem;
       font-weight: 700;
       cursor: pointer;
-      transition: background 0.2s ease;
     }
-
-    .wbw-toggle-btn:hover { background: var(--caramel-highlight); }
-
     .wbw-container {
       margin-top: 12px;
       padding: 14px;
-      background: rgba(231, 221, 211, 0.45);
+      background: rgba(215, 222, 212, 0.42);
       border: 1px solid var(--border-soft);
       border-radius: 14px;
       display: flex;
@@ -374,7 +361,6 @@
       flex-wrap: wrap;
       gap: 10px;
     }
-
     .wbw-word-card {
       background: var(--bg-ivory);
       border: 1px solid var(--border-soft);
@@ -382,33 +368,12 @@
       padding: 10px 14px;
       text-align: center;
       min-width: 92px;
-      flex: 0 1 auto;
-      box-shadow: 0 4px 12px rgba(67, 48, 34, 0.04);
     }
+    .wbw-ar { font-family: 'Amiri Quran', 'Amiri', serif; font-size: 1.55rem; color: var(--forest-deep); direction: rtl; line-height: 1.8; }
+    .wbw-tr { font-style: italic; font-size: 0.82rem; color: var(--moss-green); margin-top: 2px; }
+    .wbw-de { font-size: 0.85rem; font-weight: 600; color: var(--forest-sage); margin-top: 4px; }
 
-    .wbw-ar {
-      font-family: 'Amiri Quran', 'Amiri', serif;
-      font-size: 1.55rem;
-      color: var(--espresso-deep);
-      direction: rtl;
-      line-height: 1.8;
-    }
-
-    .wbw-tr {
-      font-style: italic;
-      font-size: 0.82rem;
-      color: var(--cedar-brown);
-      margin-top: 2px;
-    }
-
-    .wbw-de {
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--umber-brown);
-      margin-top: 4px;
-    }
-
-    .section-heading { font-family: 'Cinzel', serif; font-size: clamp(2rem, 4.5vw, 2.8rem); font-weight: 700; color: var(--espresso-deep); text-align: center; margin-bottom: 24px; }
+    .section-heading { font-family: 'Cinzel', serif; font-size: clamp(2rem, 4.5vw, 2.8rem); font-weight: 700; color: var(--forest-deep); text-align: center; margin-bottom: 24px; }
 
     .course-intro-card, .settings-panel, .info-card, .reciter-card, .course-progress-wrap {
       background: var(--bg-ivory-glass);
@@ -426,7 +391,7 @@
       font-family: 'Cinzel', serif;
       font-weight: 700;
       font-size: 1.05rem;
-      background: var(--cedar-brown);
+      background: var(--sage-green);
       color: var(--bg-ivory);
       border: none;
       border-radius: 14px;
@@ -435,58 +400,30 @@
     }
 
     .course-progress-meta { display: flex; justify-content: space-between; font-size: 0.95rem; margin-bottom: 8px; }
-    .progress-bar-bg { height: 10px; background: var(--sand-mist); border-radius: 6px; overflow: hidden; }
-    .progress-bar-fill { height: 100%; background: var(--cedar-brown); width: 0%; transition: width 0.35s ease; }
+    .progress-bar-bg { height: 10px; background: var(--sage-mist); border-radius: 6px; overflow: hidden; }
+    .progress-bar-fill { height: 100%; background: var(--sage-green); width: 0%; transition: width 0.35s ease; }
 
     .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
-    .info-card h3, .reciter-name, .setting-label { font-family: 'Cinzel', serif; color: var(--espresso-deep); margin-bottom: 10px; font-size: 1.15rem; }
+    .info-card h3, .reciter-name, .setting-label { font-family: 'Cinzel', serif; color: var(--forest-deep); margin-bottom: 10px; font-size: 1.15rem; }
 
-    /* Rezitator-Karten mit Bild & Hörbeispiel */
-    .reciter-card-inner {
-      display: flex;
-      gap: 20px;
-      align-items: flex-start;
-      flex-wrap: wrap;
-    }
+    .reciter-card-inner { display: flex; gap: 20px; align-items: flex-start; flex-wrap: wrap; }
+    .reciter-avatar { width: 84px; height: 84px; border-radius: 18px; object-fit: cover; border: 2px solid var(--sage-green); background: var(--sage-mist); flex-shrink: 0; }
+    .reciter-info { flex: 1; min-width: 220px; }
+    .reciter-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
 
-.reciter-avatar {
-width: 84px;
-height: 84px;
-border-radius: 18px;
-object-fit: cover;
-border: 2px solid var(--warm-taupe);
-background: var(--sand-mist);
-flex-shrink: 0;
-}
-.reciter-info { flex: 1; min-width: 220px; }
-.reciter-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
-/* Einstellungen Vorschau-Box */
-.settings-preview-box {
-margin-top: 18px;
-padding: 18px 20px;
-border-radius: 16px;
-background: rgba(231, 221, 211, 0.5);
-border: 1px solid var(--border-soft);
-}
-.settings-preview-label {
-font-family: 'Cinzel', serif;
-font-size: 0.8rem;
-text-transform: uppercase;
-letter-spacing: 0.06em;
-color: var(--cedar-brown);
-margin-bottom: 8px;
-}
-.setting-row { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; gap: 12px; }
-select.aesthetic-select { width: 100%; padding: 11px; border-radius: 12px; border: 1px solid var(--border-soft); background: var(--bg-ivory); color: var(--espresso-deep); font-family: 'Playfair Display', Georgia, serif; font-size: 0.98rem; }
-input[type="range"] { accent-color: var(--cedar-brown); }
-input[type="checkbox"] { accent-color: var(--cedar-brown); width: 18px; height: 18px; cursor: pointer; }
-.loader { text-align: center; padding: 40px 20px; font-style: italic; color: var(--cedar-brown); }
+    .settings-preview-box { margin-top: 18px; padding: 18px 20px; border-radius: 16px; background: rgba(215, 222, 212, 0.45); border: 1px solid var(--border-soft); }
+.settings-preview-label { font-family: 'Cinzel', serif; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--moss-green); margin-bottom: 8px; }
+.setting-row { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; gap: 12px; }
+select.aesthetic-select { width: 100%; padding: 11px; border-radius: 12px; border: 1px solid var(--border-soft); background: var(--bg-ivory); color: var(--forest-deep); font-family: 'Playfair Display', Georgia, serif; font-size: 0.98rem; }
+input[type="range"] { accent-color: var(--soft-brown); }
+input[type="checkbox"] { accent-color: var(--soft-brown); width: 18px; height: 18px; cursor: pointer; }
+.loader { text-align: center; padding: 40px 20px; font-style: italic; color: var(--moss-green); }
 @media (max-width: 720px) {
 .surah-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
 .surah-btn { padding: 14px 8px; min-height: 82px; }
-}   
-</style>
-    </head>
+}
+      </style>
+</head>
 <body>
   <button class="menu-btn" id="menuBtn" aria-label="Menü öffnen">
     <span></span>
@@ -561,7 +498,7 @@ input[type="checkbox"] { accent-color: var(--cedar-brown); width: 18px; height: 
         </div>
 
         <div class="course-intro-card">
-          <h3 style="font-family: 'Cinzel', serif; color: var(--espresso-deep); margin-bottom: 10px;">Empfohlener Lernpfad (Start mit Juz Amma)</h3>
+          <h3 style="font-family: 'Cinzel', serif; color: var(--forest-deep); margin-bottom: 10px;">Empfohlener Lernpfad (Start mit Juz Amma)</h3>
           <p style="margin-bottom: 22px; font-size: 0.98rem;">
             Wähle die nächste empfohlene Sure für deinen Hifdh-Weg. Markiere in der Suren-Ansicht jeden Vers mit dem Häkchen als gelernt, um deinen Fortschritt hier automatisch zu verfolgen.
           </p>
@@ -668,13 +605,12 @@ input[type="checkbox"] { accent-color: var(--cedar-brown); width: 18px; height: 
         <div class="info-card">
           <h3>Bildnachweis</h3>
           <p>
-            Hintergrundbild der Startseite (Nahaufnahme einer aufgeschlagenen Koran-Seite, <code>bg.jpg</code>): Bereitgestellt im offiziellen GitHub-Repository <em>Abdatullah/Koran-auswendig-lernen</em> (Koran-Fotografie / eigene Projektdatei).
+            Hintergrundbild der Startseite (Nahaufnahme eines aufgeschlagenen Korans): Freie Koran-Fotografie von Unsplash (Quelle: unsplash.com / Naufal Giffari).
           </p>
         </div>
       </div>
     </section>
   </main>
-
   <script>
     const SURAHS = [
       { n: 1, ar: "Al-Fatiha", de: "Die Eröffnung", ayahs: 7 },
@@ -796,11 +732,11 @@ input[type="checkbox"] { accent-color: var(--cedar-brown); width: 18px; height: 
     function makeReciterSvg(initials) {
       const svg = '<svg xmlns="http://w3.org" width="160" height="160" viewBox="0 0 160 160">' +
         '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
-        '<stop offset="0%" stop-color="#B39680"/><stop offset="100%" stop-color="#684E3B"/>' +
+        '<stop offset="0%" stop-color="#8FA18A"/><stop offset="100%" stop-color="#4F5C4E"/>' +
         '</linearGradient></defs>' +
         '<rect width="160" height="160" rx="28" fill="url(#g)"/>' +
-        '<circle cx="80" cy="80" r="64" fill="none" stroke="rgba(246,241,236,0.35)" stroke-width="2"/>' +
-        '<text x="80" y="94" font-family="Georgia, serif" font-size="44" font-weight="bold" fill="#F6F1EC" text-anchor="middle">' + initials + '</text>' +
+        '<circle cx="80" cy="80" r="64" fill="none" stroke="rgba(238,236,227,0.35)" stroke-width="2"/>' +
+        '<text x="80" y="94" font-family="Georgia, serif" font-size="44" font-weight="bold" fill="#EEECE3" text-anchor="middle">' + initials + '</text>' +
         '</svg>';
       return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
     }
@@ -866,7 +802,55 @@ sampleUrl: "mp3quran.net",
 ayahAudioType: "surah_fallback",
 surahServer: "mp3quran.net"
 }
-          const COURSE_ORDER = [
+];
+        // Vollständige URLs sicher zusammensetzen (damit nichts gekürzt wird)
+        const H = "https://";
+    const HERO_IMG_URL = H + "https://unsplash.com";
+    const API_ALQURAN = H + "api.alquran.cloud/v1/surah/";
+    const API_QURANCOM = H + "https://quran.com";
+    const EVERYAYAH_BASE = H + "https://everyayah.com";
+
+    (function fixBgAndReciters() {
+      const heroEl = document.querySelector(".home-hero-bg");
+      if (heroEl) {
+        heroEl.style.backgroundImage =
+          "linear-gradient(to bottom, rgba(238, 236, 227, 0.72), rgba(238, 236, 227, 0.88)), url('" + HERO_IMG_URL + "')";
+      }
+      const servers = {
+        sherif_mostafa: {
+          sample: H + "server16.mp3quran.net/s_mostafa/Rewayat-Hafs-A-n-Assem/001.mp3",
+          server: H + "server16.mp3quran.net/s_mostafa/Rewayat-Hafs-A-n-Assem/"
+        },
+        abu_bakr_ash_shatri: {
+          sample: EVERYAYAH_BASE + "Abu_Bakr_Ash-Shaatree_128kbps/112001.mp3",
+          server: H + "server11.mp3quran.net/shatri/"
+        },
+        bilal_darbali: {
+          sample: H + "server16.mp3quran.net/b_darbali/Rewayat-Hafs-A-n-Assem/001.mp3",
+          server: H + "server16.mp3quran.net/b_darbali/Rewayat-Hafs-A-n-Assem/"
+        },
+        mansour_salimi: {
+          sample: H + "server14.mp3quran.net/mansor/Rewayat-Hafs-A-n-Assem/001.mp3",
+          server: H + "server14.mp3quran.net/mansor/Rewayat-Hafs-A-n-Assem/"
+        },
+        ibrahim_idris: {
+          sample: H + "server16.mp3quran.net/i_idris/Rewayat-Hafs-A-n-Assem/001.mp3",
+          server: H + "server16.mp3quran.net/i_idris/Rewayat-Hafs-A-n-Assem/"
+        },
+        abdurrahman_mossad: {
+          sample: H + "server16.mp3quran.net/a_mosad/Rewayat-Hafs-A-n-Assem/001.mp3",
+          server: H + "server16.mp3quran.net/a_mosad/Rewayat-Hafs-A-n-Assem/"
+        }
+      };
+      RECITERS.forEach(function (r) {
+        if (servers[r.id]) {
+          r.sampleUrl = servers[r.id].sample;
+          r.surahServer = servers[r.id].server;
+        }
+      });
+    })();
+
+    const COURSE_ORDER = [
       1, 114, 113, 112, 111, 110, 109, 108, 107, 106, 105, 104, 103, 102, 101, 100, 99, 98, 97,
       96, 95, 94, 93, 92, 91, 90, 89, 88, 87, 86, 85, 84, 83, 82, 81, 80, 79, 78
     ];
@@ -1009,10 +993,10 @@ surahServer: "mp3quran.net"
 
       const reciterObj = RECITERS.find(function (r) { return r.id === settings.reciter; }) || RECITERS[0];
       let primaryUrl = "";
-      const fallbackUrl = "https://everyayah.com" + pad3(surahNum) + pad3(ayahNum) + ".mp3";
+      const fallbackUrl = EVERYAYAH_BASE + "Abu_Bakr_Ash-Shaatree_128kbps/" + pad3(surahNum) + pad3(ayahNum) + ".mp3";
 
       if (reciterObj.ayahAudioType === "everyayah") {
-        primaryUrl = "https://everyayah.com" + reciterObj.everyAyahFolder + "/" + pad3(surahNum) + pad3(ayahNum) + ".mp3";
+        primaryUrl = EVERYAYAH_BASE + reciterObj.everyAyahFolder + "/" + pad3(surahNum) + pad3(ayahNum) + ".mp3";
       } else {
         primaryUrl = reciterObj.surahServer + pad3(surahNum) + ".mp3";
       }
@@ -1069,9 +1053,7 @@ surahServer: "mp3quran.net"
       if (btn) btn.classList.toggle("checked", isMem);
       saveMemorized();
     }
-
-];
-          // Entfernt zuverlässig die Basmalah am Anfang von Vers 1 (bei Suren 2–114 außer Sure 9)
+    // Basmalah am Anfang von Vers 1 (Suren 2–114 außer Sure 9) zuverlässig entfernen
     function stripBasmalahFromFirstAyah(text) {
       if (!text) return "";
       let cleaned = text
@@ -1090,7 +1072,7 @@ surahServer: "mp3quran.net"
       return cleaned.trim();
     }
 
-    // Aufklappbare Wort-für-Wort-Übersetzung (Arabisch, Transkription, Übersetzung)
+    // Aufklappbare Wort-für-Wort-Ansicht (Arabisch, Transkription, Übersetzung)
     async function toggleWordByWord(surahNum, ayahNum) {
       const key = surahNum + ":" + ayahNum;
       const box = document.getElementById("wbw-box-" + surahNum + "-" + ayahNum);
@@ -1112,18 +1094,18 @@ surahServer: "mp3quran.net"
         return;
       }
 
-      box.innerHTML = '<div style="width:100%; text-align:center; font-style:italic; color:var(--cedar-brown); padding:8px;">Lade Wort-für-Wort-Analyse …</div>';
+      box.innerHTML = '<div style="width:100%; text-align:center; font-style:italic; color:var(--moss-green); padding:8px;">Lade Wort-für-Wort-Analyse …</div>';
 
       try {
-        const url = "https://quran.com" + key +
-          "?language=de&words=true&word_fields=text_uthmani,transliteration,translation";
+        const qBase = "https://" + "api.quran" + ".com/api/v4/verses/by_key/";
+        const url = qBase + key + "?language=de&words=true&word_fields=text_uthmani,transliteration,translation";
         const res = await fetch(url);
         const data = await res.json();
         const words = (data && data.verse && data.verse.words) ? data.verse.words : [];
 
         const wordItems = words.filter(function (w) { return w.char_type_name === "word"; });
         if (wordItems.length === 0) {
-          box.innerHTML = '<div style="width:100%; text-align:center; color:var(--umber-brown);">Keine Wortdaten verfügbar.</div>';
+          box.innerHTML = '<div style="width:100%; text-align:center; color:var(--forest-sage);">Keine Wortdaten verfügbar.</div>';
           return;
         }
 
@@ -1141,7 +1123,7 @@ surahServer: "mp3quran.net"
         wbwCache[key] = html;
         box.innerHTML = html;
       } catch (err) {
-        box.innerHTML = '<div style="width:100%; text-align:center; color:var(--umber-brown);">Wort-für-Wort-Daten konnten gerade nicht geladen werden.</div>';
+        box.innerHTML = '<div style="width:100%; text-align:center; color:var(--forest-sage);">Wort-für-Wort-Daten konnten gerade nicht geladen werden.</div>';
       }
     }
 
@@ -1156,7 +1138,8 @@ surahServer: "mp3quran.net"
 
       try {
         const transEdition = settings.translation || "de.bubenheim";
-        const apiUrl = "https://alquran.cloud" + surahNum + "/editions/quran-uthmani,en.transliteration," + transEdition;
+        const aqBase = "https://" + "api.alquran" + ".cloud/v1/surah/";
+        const apiUrl = aqBase + surahNum + "/editions/quran-uthmani,en.transliteration," + transEdition;
         const res = await fetch(apiUrl);
         const json = await res.json();
         const arAyahs = json.data[0].ayahs;
@@ -1272,7 +1255,7 @@ surahServer: "mp3quran.net"
 
     function initSettings() {
       const reciterSelect = document.getElementById("reciterSelect");
-      const translationSelect = document.getElementById("translationSelect");
+const translationSelect = document.getElementById("translationSelect");
 const arabicSlider = document.getElementById("arabicSizeSlider");
 const latinSlider = document.getElementById("latinSizeSlider");
 const toggleTranslit = document.getElementById("toggleTranslit");
@@ -1317,10 +1300,31 @@ saveSettings();
 });
 saveSettings();
 }
+// Hinterlegt zusätzlich sicher das Unsplash-Koranbild und die Audio-Pfade
+(function ensureAssets() {
+const heroEl = document.querySelector(".home-hero-bg");
+if (heroEl) {
+const imgUrl = "https://" + "images.unsplash" + ".com/photo-1609599006353-e629aaabfeae?auto=format&fit=crop&w=1600&q=80";
+heroEl.style.backgroundImage = "linear-gradient(to bottom, rgba(238, 236, 227, 0.72), rgba(238, 236, 227, 0.88)), url('" + imgUrl + "')";
+}
+const ea = "https://" + "everyayah" + ".com/data/";
+const mp = "https://" + "server16.mp3quran" + ".net/";
+const mp14 = "https://" + "server14.mp3quran" + ".net/";
+const mp11 = "https://" + "server11.mp3quran" + ".net/";
+RECITERS.forEach(function (r) {
+if (r.id === "sherif_mostafa") { r.sampleUrl = mp + "s_mostafa/Rewayat-Hafs-A-n-Assem/001.mp3"; r.surahServer = mp + "s_mostafa/Rewayat-Hafs-A-n-Assem/"; }
+if (r.id === "abu_bakr_ash_shatri") { r.sampleUrl = ea + "Abu_Bakr_Ash-Shaatree_128kbps/112001.mp3"; r.surahServer = mp11 + "shatri/"; }
+if (r.id === "bilal_darbali") { r.sampleUrl = mp + "b_darbali/Rewayat-Hafs-A-n-Assem/001.mp3"; r.surahServer = mp + "b_darbali/Rewayat-Hafs-A-n-Assem/"; }
+if (r.id === "mansour_salimi") { r.sampleUrl = mp14 + "mansor/Rewayat-Hafs-A-n-Assem/001.mp3"; r.surahServer = mp14 + "mansor/Rewayat-Hafs-A-n-Assem/"; }
+if (r.id === "ibrahim_idris") { r.sampleUrl = mp + "i_idris/Rewayat-Hafs-A-n-Assem/001.mp3"; r.surahServer = mp + "i_idris/Rewayat-Hafs-A-n-Assem/"; }
+if (r.id === "abdurrahman_mossad") { r.sampleUrl = mp + "a_mosad/Rewayat-Hafs-A-n-Assem/001.mp3"; r.surahServer = mp + "a_mosad/Rewayat-Hafs-A-n-Assem/"; }
+});
+})();
 initSettings();
 renderSurahGrid();
 renderReciters();
 updateCourseProgress();
-    </script>
+
+  </script>
 </body>
 </html>
