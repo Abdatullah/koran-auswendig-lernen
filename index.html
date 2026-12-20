@@ -4,10 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Bismillah – Quran Hifdh</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
   <style>
     :root {
       --bg-ivory: #EEECE3;
-      --bg-ivory-glass: rgba(238, 236, 227, 0.94);
+      --bg-ivory-glass: rgba(238, 236, 227, 0.92);
       --sage-mist: #D7DED4;
       --sage-green: #8FA18A;
       --sage-highlight: #A8C69F;
@@ -23,7 +26,7 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: Georgia, 'Times New Roman', serif;
+      font-family: 'Playfair Display', Georgia, serif;
       color: var(--forest-sage);
       background-color: var(--bg-ivory);
       background-image:
@@ -35,7 +38,7 @@
     }
 
     .font-arabic {
-      font-family: 'Amiri', 'Traditional Arabic', serif;
+      font-family: 'Amiri Quran', 'Amiri', serif;
       direction: rtl;
       text-align: right;
       line-height: 2.35;
@@ -53,6 +56,7 @@
       border-radius: 14px;
       background: var(--bg-ivory-glass);
       border: 1px solid var(--border-soft);
+      backdrop-filter: blur(10px);
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -74,6 +78,7 @@
       position: fixed;
       inset: 0;
       background: rgba(56, 67, 55, 0.35);
+      backdrop-filter: blur(3px);
       z-index: 1002;
       opacity: 0;
       pointer-events: none;
@@ -108,9 +113,9 @@
     }
 
     .drawer-title {
+      font-family: 'Cinzel', serif;
       font-size: 1.25rem;
       font-weight: 700;
-      letter-spacing: 0.05em;
       color: var(--forest-deep);
     }
 
@@ -124,7 +129,6 @@
     }
 
     .nav-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
-
     .nav-item {
       width: 100%;
       text-align: left;
@@ -132,8 +136,8 @@
       border: none;
       padding: 13px 16px;
       border-radius: 12px;
-      font-family: Georgia, serif;
-      font-size: 0.98rem;
+      font-family: 'Cinzel', serif;
+      font-size: 0.95rem;
       font-weight: 600;
       color: var(--forest-sage);
       cursor: pointer;
@@ -147,9 +151,25 @@
     .view { display: none; }
     .view.active { display: block; }
 
-    .hero { text-align: center; margin-bottom: 40px; }
+    .home-hero-bg {
+      position: relative;
+      border-radius: 26px;
+      padding: 48px 22px 44px;
+      margin-bottom: 34px;
+      overflow: hidden;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-soft);
+      background-image:
+        linear-gradient(to bottom, rgba(238, 236, 227, 0.78), rgba(238, 236, 227, 0.92)),
+        url('bg.jpg');
+      background-size: cover;
+      background-position: center;
+    }
+
+    .hero { text-align: center; position: relative; z-index: 1; }
 
     .hero-title {
+      font-family: 'Cinzel', serif;
       font-size: clamp(2.5rem, 6vw, 4rem);
       font-weight: 700;
       color: var(--forest-deep);
@@ -161,7 +181,8 @@
     .hero-verse-box {
       max-width: 720px;
       margin: 0 auto;
-      background: var(--bg-ivory-glass);
+      background: rgba(238, 236, 227, 0.88);
+      backdrop-filter: blur(8px);
       border: 1px solid var(--border-soft);
       border-radius: 18px;
       padding: 26px 28px;
@@ -169,7 +190,7 @@
     }
 
     .hero-verse-arabic {
-      font-family: 'Amiri', 'Traditional Arabic', serif;
+      font-family: 'Amiri Quran', 'Amiri', serif;
       font-size: clamp(1.7rem, 3.5vw, 2.3rem);
       color: var(--forest-deep);
       direction: rtl;
@@ -189,7 +210,7 @@
       border-radius: 14px;
       border: 1px solid var(--border-soft);
       background: var(--bg-ivory-glass);
-      font-family: Georgia, serif;
+      font-family: 'Playfair Display', Georgia, serif;
       font-size: 0.98rem;
       color: var(--forest-deep);
       outline: none;
@@ -220,8 +241,8 @@
     .surah-num { position: absolute; top: 9px; left: 12px; font-size: 0.78rem; opacity: 0.88; }
     .surah-done-badge { position: absolute; top: 9px; right: 12px; font-size: 0.88rem; }
 
-    .surah-latin { font-weight: 700; font-size: clamp(0.92rem, 1.8vw, 1.15rem); letter-spacing: 0.03em; margin-bottom: 4px; }
-    .surah-german { font-size: clamp(0.75rem, 1.3vw, 0.86rem); opacity: 0.92; }
+    .surah-latin { font-family: 'Cinzel', serif; font-weight: 700; font-size: clamp(0.92rem, 1.8vw, 1.15rem); letter-spacing: 0.03em; }
+    .surah-german { font-family: 'Cinzel', serif; font-size: clamp(0.75rem, 1.3vw, 0.86rem); opacity: 0.92; margin-top: 4px; }
 
     .back-btn {
       display: inline-flex;
@@ -232,8 +253,8 @@
       color: var(--forest-sage);
       padding: 10px 18px;
       border-radius: 12px;
-      font-family: Georgia, serif;
-      font-size: 0.92rem;
+      font-family: 'Cinzel', serif;
+      font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
       margin-bottom: 24px;
@@ -249,11 +270,11 @@
       box-shadow: var(--shadow-soft);
     }
 
-    .surah-header-title { font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 700; color: var(--forest-deep); }
-    .surah-header-sub { font-size: 1rem; color: var(--moss-green); margin-top: 6px; }
+    .surah-header-title { font-family: 'Cinzel', serif; font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 700; color: var(--forest-deep); }
+    .surah-header-sub { font-family: 'Cinzel', serif; font-size: 1rem; color: var(--moss-green); margin-top: 6px; }
 
     .basmalah-block { margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--border-soft); }
-    .basmalah-arabic { font-family: 'Amiri', 'Traditional Arabic', serif; font-size: clamp(1.8rem, 4vw, 2.4rem); color: var(--forest-deep); direction: rtl; line-height: 2; }
+    .basmalah-arabic { font-family: 'Amiri Quran', 'Amiri', serif; font-size: clamp(1.8rem, 4vw, 2.4rem); color: var(--forest-deep); direction: rtl; line-height: 2; }
     .basmalah-translit { font-style: italic; font-size: 1rem; color: var(--moss-green); }
 
     .ayah-card {
@@ -271,7 +292,7 @@
     .ayah-top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 10px; }
     .ayah-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
-    .ayah-badge { font-size: 0.85rem; font-weight: 700; color: var(--forest-sage); background: var(--sage-mist); padding: 5px 12px; border-radius: 10px; }
+    .ayah-badge { font-family: 'Cinzel', serif; font-size: 0.85rem; font-weight: 700; color: var(--forest-sage); background: var(--sage-mist); padding: 5px 12px; border-radius: 10px; }
 
     .icon-pill-btn {
       display: inline-flex;
@@ -282,7 +303,7 @@
       border: none;
       border-radius: 10px;
       padding: 7px 14px;
-      font-family: Georgia, serif;
+      font-family: 'Playfair Display', Georgia, serif;
       font-size: 0.88rem;
       cursor: pointer;
     }
@@ -309,777 +330,7 @@
     .ayah-trans { font-size: var(--latin-size); color: var(--forest-sage); margin-top: 8px; }
     .hidden-element { display: none !important; }
 
-    .section-heading { font-size: clamp(2rem, 4.5vw, 2.8rem); font-weight: 700; color: var(--forest-deep); text-align: center; margin-bottom: 24px; }
-
-    .course-intro-card, .settings-panel, .info-card, .reciter-card, .course-progress-wrap {
-      background: var(--bg-ivory-glass);
-      border: 1px solid var(--border-soft);
-      border-radius: 20px;
-      padding: 26px;
-Verwende Code mit Vorsicht.
-box-shadow: var(--shadow-soft);
-margin-bottom: 20px;
-}
-.course-intro-card { max-width: 720px; margin: 20px auto; text-align: center; }
-.course-intro-text { font-size: 1.08rem; margin-bottom: 28px; }
-.primary-aesthetic-btn {
-font-family: Georgia, serif;
-font-weight: 700;
-font-size: 1.05rem;
-background: var(--sage-green);
-color: var(--bg-ivory);
-border: none;
-border-radius: 14px;
-padding: 15px 36px;
-cursor: pointer;
-}
-.course-progress-meta { display: flex; justify-content: space-between; font-size: 0.95rem; margin-bottom: 8px; }
-.progress-bar-bg { height: 10px; background: var(--sage-mist); border-radius: 6px; overflow: hidden; }
-.progress-bar-fill { height: 100%; background: var(--sage-green); width: 0%; transition: width 0.35s ease; }
-.info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
-.info-card h3, .reciter-name, .setting-label { color: var(--forest-deep); margin-bottom: 10px; font-size: 1.15rem; }
-.setting-row { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; gap: 12px; }
-select.aesthetic-select { width: 100%; padding: 11px; border-radius: 12px; border: 1px solid var(--border-soft); background: var(--bg-ivory); color: var(--forest-deep); font-family: Georgia, serif; font-size: 0.98rem; }
-.loader { text-align: center; padding: 40px 20px; font-style: italic; color: var(--moss-green); }
-@media (max-width: 720px) {
-.surah-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-.surah-btn { padding: 14px 8px; min-height: 82px; }
-}
-
-
----
-
-### Schritt 3: Teil 2 direkt darunter einfügen
-Setze deinen Cursor auf GitHub **ganz ans Ende unter `</head>`**, drücke einmal Enter für eine neue Zeile und füge diesen zweiten Teil direkt darunter ein:
-
-```html
-<body>
-  <button class="menu-btn" id="menuBtn" aria-label="Menü öffnen">
-    <span></span>
-    <span></span>
-    <span></span>
-  </button>
-
-  <div class="drawer-backdrop" id="drawerBackdrop"></div>
-
-  <aside class="drawer" id="drawer">
-    <div class="drawer-header">
-      <div class="drawer-title">Bismillah</div>
-      <button class="drawer-close" id="drawerClose" aria-label="Menü schließen">&times;</button>
-    </div>
-    <ul class="nav-list">
-      <li><button class="nav-item active" data-view="home">Startseite – 114 Suren</button></li>
-      <li><button class="nav-item" data-view="course">Hifdh Kurs</button></li>
-      <li><button class="nav-item" data-view="tips">Tipps</button></li>
-      <li><button class="nav-item" data-view="reciters">Rezitatoren</button></li>
-      <li><button class="nav-item" data-view="settings">Einstellungen</button></li>
-      <li><button class="nav-item" data-view="imprint">Impressum</button></li>
-    </ul>
-  </aside>
-
-  <main class="container">
-    <section id="view-home" class="view active">
-      <div class="hero">
-        <h1 class="hero-title">Bismillah</h1>
-        <div class="hero-verse-box">
-          <div class="hero-verse-arabic">ٱقْرَأْ بِٱسْمِ رَبِّكَ ٱلَّذِى خَلَقَ</div>
-          <div class="hero-verse-translit">Iqra bismi Rabbika alladhi khalaq</div>
-          <div class="hero-verse-trans">„Lies im Namen deines Herrn, Der erschaffen hat,“</div>
-          <span class="hero-verse-ref">Sure Al-'Alaq (96:1)</span>
-        </div>
-      </div>
-
-      <div class="search-wrap">
-        <input type="text" id="surahSearch" class="search-input" placeholder="Sure suchen (Name oder Nummer) …" />
-      </div>
-
-      <div id="surahGrid" class="surah-grid">
-        <div class="loader">Lade die 114 Suren …</div>
-      </div>
-    </section>
-
-    <section id="view-surah" class="view">
-      <button class="back-btn" id="backToHomeBtn">&larr; Zurück zu den 114 Suren</button>
-      <div id="surahDetailContent"></div>
-    </section>
-
-    <section id="view-course" class="view">
-      <h2 class="section-heading">Hifdh Kurs</h2>
-      <div id="courseIntroCard" class="course-intro-card">
-        <p class="course-intro-text">
-          <strong>As-salamu alaykum wa rahmatullahi wa barakatuh, edle Geschwister!</strong><br><br>
-          Dieser Hifdh-Kurs wurde speziell dazu entwickelt, den Koran – die wunderschönen Worte Allahs (subhanahu wa ta'ala) – auf einfache und effektive Weise auswendig zu lernen. Wir beginnen gemeinsam mit den kurzen Suren aus Juz Amma.
-        </p>
-        <button class="primary-aesthetic-btn" id="startCourseBtn">Los geht's</button>
-      </div>
-
-      <div id="courseMainArea" class="hidden-element">
-        <div class="course-progress-wrap">
-          <div class="course-progress-meta">
-            <span id="courseNextStepText">Schritt 1: Sure Al-Fatiha</span>
-            <span id="courseProgressText">0 / 114 Suren gelernt</span>
-          </div>
-          <div class="progress-bar-bg">
-            <div class="progress-bar-fill" id="courseProgressBar"></div>
-          </div>
-        </div>
-
-        <div class="course-intro-card">
-          <h3 style="color: var(--forest-deep); margin-bottom: 10px;">Empfohlener Lernpfad (Start mit Juz Amma)</h3>
-          <p style="margin-bottom: 22px; font-size: 0.98rem;">
-            Wähle die nächste empfohlene Sure für deinen Hifdh-Weg. Markiere in der Suren-Ansicht jeden Vers mit dem Häkchen als gelernt, um deinen Fortschritt hier automatisch zu verfolgen.
-          </p>
-          <div id="recommendedSurahsGrid" class="surah-grid"></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="view-tips" class="view">
-      <h2 class="section-heading">Hifdh Tipps</h2>
-      <div class="info-grid">
-        <div class="info-card">
-          <h3>1. Allah (subhanahu wa ta'ala) um Hilfe bitten</h3>
-          <p>Beginne jede einzelne Lerneinheit mit einem aufrichtigen Bittgebet (Dua) und bitte Allah demütig darum, dein Herz für Sein Buch zu öffnen, dein Gedächtnis zu stärken und dir Beständigkeit zu schenken.</p>
-        </div>
-        <div class="info-card">
-          <h3>2. Nach Fajr lernen</h3>
-          <p>Nutze die gesegnete und ruhige Zeit direkt nach dem Fajr-Gebet, wenn dein Geist noch vollkommen klar, ausgeruht und frei von den Ablenkungen des Alltags ist.</p>
-        </div>
-        <div class="info-card">
-          <h3>3. Hören und mitsprechen</h3>
-          <p>Höre dir den jeweiligen Vers zunächst mehrmals aufmerksam von einem zuverlässigen Rezitator an und sprich ihn dabei laut und deutlich mit, um die richtige Aussprache (Tajwid) zu verinnerlichen.</p>
-        </div>
-        <div class="info-card">
-          <h3>4. Im Gebet rezitieren</h3>
-          <p>Rezitiere die neu gelernten Verse und Suren regelmäßig in deinen täglichen Pflichtgebeten sowie in den freiwilligen Sunnah- und Nachtgebeten, um das Gelernte nachhaltig zu festigen.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="view-reciters" class="view">
-      <h2 class="section-heading">Rezitatoren</h2>
-      <div id="recitersList"></div>
-    </section>
-
-    <section id="view-settings" class="view">
-      <h2 class="section-heading">Einstellungen</h2>
-      <div class="settings-panel">
-        <div>
-          <label class="setting-label" for="reciterSelect">Bevorzugter Rezitator</label>
-          <select id="reciterSelect" class="aesthetic-select">
-            <option value="ar.husary">Mahmoud Khalil Al-Husary (Ideal zum Lernen)</option>
-            <option value="ar.alafasy">Mishary Rashid Alafasy</option>
-            <option value="ar.minshawi">Mohamed Siddiq Al-Minshawi</option>
-            <option value="ar.abdulbasitmurattal">Abdul Basit Abdus-Samad (Murattal)</option>
-            <option value="ar.mahermuaiqly">Maher Al-Muaiqly</option>
-          </select>
-        </div>
-
-        <div class="setting-row">
-          <span>Arabische Schriftgröße (<span id="arabicSizeVal">28</span>px)</span>
-          <input type="range" id="arabicSizeSlider" min="20" max="46" value="28" />
-        </div>
-
-        <div class="setting-row">
-          <span>Umschrift &amp; Übersetzung (<span id="latinSizeVal">16</span>px)</span>
-          <input type="range" id="latinSizeSlider" min="13" max="24" value="16" />
-        </div>
-
-        <div class="setting-row">
-          <span>Lautschrift (Transliteration) anzeigen</span>
-          <input type="checkbox" id="toggleTranslit" checked />
-        </div>
-
-        <div class="setting-row">
-          <span>Deutsche Übersetzung anzeigen</span>
-          <input type="checkbox" id="toggleTrans" checked />
-        </div>
-      </div>
-    </section>
-
-    <section id="view-imprint" class="view">
-      <h2 class="section-heading">Impressum</h2>
-      <div class="info-grid">
-        <div class="info-card">
-          <h3>Über dieses Projekt</h3>
-          <p>Bismillah – Quran Hifdh ist eine nicht-kommerzielle Lernplattform, die Musliminnen und Muslimen das Auswendiglernen und Verstehen des Edlen Korans erleichtern soll.</p>
-        </div>
-        <div class="info-card">
-          <h3>Quellen &amp; Daten</h3>
-          <p>Die arabischen Korantexte, Lautschriften, deutschen Übersetzungen (Bubenheim &amp; Elyas) sowie die Audio-Rezitationen werden über die offene Al-Quran Cloud API bereitgestellt.</p>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <script>
-    const SURAHS = [
-      { n: 1, ar: "Al-Fatiha", de: "Die Eröffnung", ayahs: 7 },
-      { n: 2, ar: "Al-Baqara", de: "Die Kuh", ayahs: 286 },
-      { n: 3, ar: "Ali 'Imran", de: "Die Sippe Imrans", ayahs: 200 },
-      { n: 4, ar: "An-Nisa", de: "Die Frauen", ayahs: 176 },
-      { n: 5, ar: "Al-Ma'ida", de: "Der Tisch", ayahs: 120 },
-      { n: 6, ar: "Al-An'am", de: "Das Vieh", ayahs: 165 },
-      { n: 7, ar: "Al-A'raf", de: "Die Höhen", ayahs: 206 },
-      { n: 8, ar: "Al-Anfal", de: "Die Beute", ayahs: 75 },
-      { n: 9, ar: "At-Tawba", de: "Die Reue", ayahs: 129 },
-      { n: 10, ar: "Yunus", de: "Yunus", ayahs: 109 },
-      { n: 11, ar: "Hud", de: "Hud", ayahs: 123 },
-      { n: 12, ar: "Yusuf", de: "Yusuf", ayahs: 111 },
-      { n: 13, ar: "Ar-Ra'd", de: "Der Donner", ayahs: 43 },
-      { n: 14, ar: "Ibrahim", de: "Ibrahim", ayahs: 52 },
-      { n: 15, ar: "Al-Hijr", de: "Al-Hijr", ayahs: 99 },
-      { n: 16, ar: "An-Nahl", de: "Die Biene", ayahs: 128 },
-      { n: 17, ar: "Al-Isra", de: "Die Nachtreise", ayahs: 111 },
-      { n: 18, ar: "Al-Kahf", de: "Die Höhle", ayahs: 110 },
-      { n: 19, ar: "Maryam", de: "Maryam", ayahs: 98 },
-      { n: 20, ar: "Ta-Ha", de: "Ta-Ha", ayahs: 135 },
-      { n: 21, ar: "Al-Anbiya", de: "Die Propheten", ayahs: 112 },
-      { n: 22, ar: "Al-Hajj", de: "Die Pilgerfahrt", ayahs: 78 },
-      { n: 23, ar: "Al-Mu'minun", de: "Die Gläubigen", ayahs: 118 },
-      { n: 24, ar: "An-Nur", de: "Das Licht", ayahs: 64 },
-      { n: 25, ar: "Al-Furqan", de: "Die Unterscheidung", ayahs: 77 },
-      { n: 26, ar: "Ash-Shu'ara", de: "Die Dichter", ayahs: 227 },
-      { n: 27, ar: "An-Naml", de: "Die Ameisen", ayahs: 93 },
-      { n: 28, ar: "Al-Qasas", de: "Die Geschichten", ayahs: 88 },
-      { n: 29, ar: "Al-'Ankabut", de: "Die Spinne", ayahs: 69 },
-      { n: 30, ar: "Ar-Rum", de: "Die Römer", ayahs: 60 },
-      { n: 31, ar: "Luqman", de: "Luqman", ayahs: 34 },
-      { n: 32, ar: "As-Sajda", de: "Die Niederwerfung", ayahs: 30 },
-      { n: 33, ar: "Al-Ahzab", de: "Die Verbündeten", ayahs: 73 },
-      { n: 34, ar: "Saba", de: "Saba", ayahs: 54 },
-      { n: 35, ar: "Fatir", de: "Der Schöpfer", ayahs: 45 },
-      { n: 36, ar: "Ya-Sin", de: "Ya-Sin", ayahs: 83 },
-      { n: 37, ar: "As-Saffat", de: "Die in Reihen Stehenden", ayahs: 182 },
-      { n: 38, ar: "Sad", de: "Sad", ayahs: 88 },
-{ n: 39, ar: "Az-Zumar", de: "Die Scharen", ayahs: 75 },
-{ n: 40, ar: "Ghafir", de: "Der Vergebende", ayahs: 85 },
-{ n: 41, ar: "Fussilat", de: "Ausführlich dargelegt", ayahs: 54 },
-{ n: 42, ar: "Ash-Shura", de: "Die Beratung", ayahs: 53 },
-{ n: 43, ar: "Az-Zukhruf", de: "Der Goldschmuck", ayahs: 89 },
-{ n: 44, ar: "Ad-Dukhan", de: "Der Rauch", ayahs: 59 },
-{ n: 45, ar: "Al-Jathiya", de: "Das Knieen", ayahs: 37 },
-{ n: 46, ar: "Al-Ahqaf", de: "Die Sanddünen", ayahs: 35 },
-{ n: 47, ar: "Muhammad", de: "Muhammad", ayahs: 38 },
-{ n: 48, ar: "Al-Fath", de: "Der deutliche Erfolg", ayahs: 29 },
-{ n: 49, ar: "Al-Hujurat", de: "Die Gemächer", ayahs: 18 },
-{ n: 50, ar: "Qaf", de: "Qaf", ayahs: 45 },
-{ n: 51, ar: "Adh-Dhariyat", de: "Die Aufwirbelnden", ayahs: 60 },
-{ n: 52, ar: "At-Tur", de: "Der Berg", ayahs: 49 },
-{ n: 53, ar: "An-Najm", de: "Der Stern", ayahs: 62 },
-{ n: 54, ar: "Al-Qamar", de: "Der Mond", ayahs: 55 },
-{ n: 55, ar: "Ar-Rahman", de: "Der Allerbarmer", ayahs: 78 },
-{ n: 56, ar: "Al-Waqi'a", de: "Das Ereignis", ayahs: 96 },
-{ n: 57, ar: "Al-Hadid", de: "Das Eisen", ayahs: 29 },
-{ n: 58, ar: "Al-Mujadila", de: "Die Streitende", ayahs: 22 },
-{ n: 59, ar: "Al-Hashr", de: "Die Versammlung", ayahs: 24 },
-{ n: 60, ar: "Al-Mumtahana", de: "Die Geprüfte", ayahs: 13 },
-{ n: 61, ar: "As-Saff", de: "Die Reihe", ayahs: 14 },
-{ n: 62, ar: "Al-Jumu'a", de: "Der Freitag", ayahs: 11 },
-{ n: 63, ar: "Al-Munafiqun", de: "Die Heuchler", ayahs: 11 },
-{ n: 64, ar: "At-Taghabun", de: "Die Übervorteilung", ayahs: 18 },
-{ n: 65, ar: "At-Talaq", de: "Die Scheidung", ayahs: 12 },
-{ n: 66, ar: "At-Tahrim", de: "Das Verbot", ayahs: 12 },
-{ n: 67, ar: "Al-Mulk", de: "Die Herrschaft", ayahs: 30 },
-{ n: 68, ar: "Al-Qalam", de: "Das Schreibrohr", ayahs: 52 },
-{ n: 69, ar: "Al-Haqqa", de: "Die Wahrheit", ayahs: 52 },
-{ n: 70, ar: "Al-Ma'arij", de: "Die Aufstiegswege", ayahs: 44 },
-{ n: 71, ar: "Nuh", de: "Nuh", ayahs: 28 },
-{ n: 72, ar: "Al-Jinn", de: "Die Jinn", ayahs: 28 },
-{ n: 73, ar: "Al-Muzzammil", de: "Der Eingehüllte", ayahs: 20 },
-{ n: 74, ar: "Al-Muddaththir", de: "Der Bedeckte", ayahs: 56 },
-{ n: 75, ar: "Al-Qiyama", de: "Die Auferstehung", ayahs: 40 },
-{ n: 76, ar: "Al-Insan", de: "Der Mensch", ayahs: 31 },
-{ n: 77, ar: "Al-Mursalat", de: "Die Gesandten", ayahs: 50 },
-{ n: 78, ar: "An-Naba", de: "Die Kunde", ayahs: 40 },
-{ n: 79, ar: "An-Nazi'at", de: "Die Entreißenden", ayahs: 46 },
-{ n: 80, ar: "'Abasa", de: "Er runzelte die Stirn", ayahs: 42 },
-{ n: 81, ar: "At-Takwir", de: "Das Einhüllen", ayahs: 29 },
-{ n: 82, ar: "Al-Infitar", de: "Das Spalten", ayahs: 19 },
-{ n: 83, ar: "Al-Mutaffifin", de: "Die das Maß verkürzen", ayahs: 36 },
-{ n: 84, ar: "Al-Inshiqaq", de: "Das Zerreißen", ayahs: 25 },
-{ n: 85, ar: "Al-Buruj", de: "Die Türme", ayahs: 22 },
-{ n: 86, ar: "At-Tariq", de: "Der Nachtstern", ayahs: 17 },
-{ n: 87, ar: "Al-A'la", de: "Der Höchste", ayahs: 19 },
-{ n: 88, ar: "Al-Ghashiya", de: "Die Überwältigende", ayahs: 26 },
-{ n: 89, ar: "Al-Fajr", de: "Die Morgendämmerung", ayahs: 30 },
-{ n: 90, ar: "Al-Balad", de: "Die Stadt", ayahs: 20 },
-{ n: 91, ar: "Ash-Shams", de: "Die Sonne", ayahs: 15 },
-{ n: 92, ar: "Al-Layl", de: "Die Nacht", ayahs: 21 },
-{ n: 93, ar: "Ad-Duha", de: "Der Vormittag", ayahs: 11 },
-{ n: 94, ar: "Ash-Sharh", de: "Das Weiten", ayahs: 8 },
-{ n: 95, ar: "At-Tin", de: "Die Feige", ayahs: 8 },
-{ n: 96, ar: "Al-'Alaq", de: "Der Blutklumpen", ayahs: 19 },
-{ n: 97, ar: "Al-Qadr", de: "Die Bestimmung", ayahs: 5 },
-{ n: 98, ar: "Al-Bayyina", de: "Der klare Beweis", ayahs: 8 },
-{ n: 99, ar: "Az-Zalzala", de: "Das Beben", ayahs: 8 },
-{ n: 100, ar: "Al-'Adiyat", de: "Die Rennenden", ayahs: 11 },
-{ n: 101, ar: "Al-Qari'a", de: "Das Pochen", ayahs: 11 },
-{ n: 102, ar: "At-Takathur", de: "Die Vermehrung", ayahs: 8 },
-{ n: 103, ar: "Al-'Asr", de: "Das Zeitalter", ayahs: 3 },
-{ n: 104, ar: "Al-Humaza", de: "Der Stichler", ayahs: 9 },
-{ n: 105, ar: "Al-Fil", de: "Der Elefant", ayahs: 5 },
-{ n: 106, ar: "Quraysh", de: "Quraysh", ayahs: 4 },
-{ n: 107, ar: "Al-Ma'un", de: "Die Hilfeleistung", ayahs: 7 },
-{ n: 108, ar: "Al-Kawthar", de: "Die Fülle", ayahs: 3 },
-{ n: 109, ar: "Al-Kafirun", de: "Die Ungläubigen", ayahs: 6 },
-{ n: 110, ar: "An-Nasr", de: "Die Hilfe", ayahs: 3 },
-{ n: 111, ar: "Al-Masad", de: "Die Palmfasern", ayahs: 5 },
-{ n: 112, ar: "Al-Ikhlas", de: "Die Aufrichtigkeit", ayahs: 4 },
-{ n: 113, ar: "Al-Falaq", de: "Das Tagesanbruch", ayahs: 5 },
-{ n: 114, ar: "An-Nas", de: "Die Menschen", ayahs: 6 }
-];
-const RECITERS = [
-{ id: "ar.husary", name: "Mahmoud Khalil Al-Husary", bio: "Extrem deutliche, ruhige Tajwid-Aussprache – weltweit die beste Wahl zum Auswendiglernen." },
-{ id: "ar.alafasy", name: "Mishary Rashid Alafasy", bio: "Klarer, melodischer Rezitationsstil aus Kuwait, besonders einprägsam zum Mitsprechen." },
-{ id: "ar.minshawi", name: "Mohamed Siddiq Al-Minshawi", bio: "Legendärer ägyptischer Rezitator mit tief bewegender, ruhiger Stimme." },
-{ id: "ar.abdulbasitmurattal", name: "Abdul Basit Abdus-Samad", bio: "Meisterhafte Murattal-Rezitation mit unvergleichlicher Stimmkontrolle." },
-{ id: "ar.mahermuaiqly", name: "Maher Al-Muaiqly", bio: "Imam der Heiligen Moschee in Mekka mit gleichmäßigem, ruhigem Rhythmus." }
-];
-const COURSE_ORDER = new Array(1, 114, 113, 112, 111, 110, 109, 108, 107, 106, 105, 104, 103, 102, 101, 100, 99, 98, 97);
-let memorizedAyahs = JSON.parse(localStorage.getItem("hifdh_memorized") || "{}");
-let settings = JSON.parse(localStorage.getItem("hifdh_settings") || '{"reciter":"ar.husary","arabicSize":28,"latinSize":16,"showTranslit":true,"showTrans":true}');
-let currentAudio = null;
-let currentPlayingKey = null;
-function saveSettings() {
-localStorage.setItem("hifdh_settings", JSON.stringify(settings));
-document.documentElement.style.setProperty("--arabic-size", settings.arabicSize + "px");
-document.documentElement.style.setProperty("--latin-size", settings.latinSize + "px");
-document.querySelectorAll(".ayah-translit").forEach(function(el) {
-el.classList.toggle("hidden-element", !settings.showTranslit);
-});
-document.querySelectorAll(".ayah-trans").forEach(function(el) {
-el.classList.toggle("hidden-element", !settings.showTrans);
-});
-}
-function saveMemorized() {
-localStorage.setItem("hifdh_memorized", JSON.stringify(memorizedAyahs));
-renderSurahGrid(document.getElementById("surahSearch").value);
-updateCourseProgress();
-}
-function isSurahCompleted(surahObj) {
-for (let i = 1; i <= surahObj.ayahs; i++) {
-if (!memorizedAyahs[surahObj.n + ":" + i]) return false;
-}
-return true;
-}
-const drawer = document.getElementById("drawer");
-const backdrop = document.getElementById("drawerBackdrop");
-function toggleDrawer(open) {
-drawer.classList.toggle("open", open);
-backdrop.classList.toggle("open", open);
-}
-document.getElementById("menuBtn").addEventListener("click", function() { toggleDrawer(true); });
-document.getElementById("drawerClose").addEventListener("click", function() { toggleDrawer(false); });
-backdrop.addEventListener("click", function() { toggleDrawer(false); });
-function switchView(viewName) {
-document.querySelectorAll(".view").forEach(function(v) { v.classList.remove("active"); });
-document.getElementById("view-" + viewName).classList.add("active");
-document.querySelectorAll(".nav-item").forEach(function(btn) {
-btn.classList.toggle("active", btn.dataset.view === viewName);
-});
-toggleDrawer(false);
-window.scrollTo({ top: 0, behavior: "smooth" });
-}
-document.querySelectorAll(".nav-item").forEach(function(btn) {
-btn.addEventListener("click", function() { switchView(btn.dataset.view); });
-});
-document.getElementById("backToHomeBtn").addEventListener("click", function() {
-stopAudio();
-switchView("home");
-});
-function renderSurahGrid(filter) {
-filter = filter || "";
-const grid = document.getElementById("surahGrid");
-const query = filter.trim().toLowerCase();
-const filtered = SURAHS.filter(function(s) {
-return s.ar.toLowerCase().includes(query) ||
-s.de.toLowerCase().includes(query) ||
-String(s.n) === query;
-});
-if (filtered.length === 0) {
-grid.innerHTML = 'Keine passende Sure gefunden.';
-return;
-}
-grid.innerHTML = filtered.map(function(s) {
-const done = isSurahCompleted(s);
-return '<button class="surah-btn ' + (done ? "completed" : "") + '" onclick="openSurah(' + s.n + ')">' +
-'' + s.n + '' +
-(done ? '✓' : '') +
-'' + s.ar + '' +
-'' + s.de + '' +
-'';
-}).join("");
-}
-document.getElementById("surahSearch").addEventListener("input", function(e) {
-renderSurahGrid(e.target.value);
-});
-function stopAudio() {
-if (currentAudio) {
-currentAudio.pause();
-currentAudio = null;
-}
-document.querySelectorAll(".icon-pill-btn").forEach(function(b) { b.classList.remove("active"); });
-document.querySelectorAll(".ayah-card").forEach(function(c) { c.classList.remove("playing-card"); });
-currentPlayingKey = null;
-}
-function playAyahAudio(surahNum, ayahNum, btnEl) {
-const key = surahNum + ":" + ayahNum;
-if (currentPlayingKey === key) {
-stopAudio();
-return;
-}
-stopAudio();
-currentPlayingKey = key;
-btnEl.classList.add("active");
-const card = document.getElementById("card-" + surahNum + "-" + ayahNum);
-if (card) card.classList.add("playing-card");
-const globalAyahNumber = btnEl.dataset.global;
-      const url = "https://" + "cdn.islamic.network/quran/audio/128/" + settings.reciter + "/" + globalAyahNumber + ".mp3";
-currentAudio = new Audio(url);
-currentAudio.play().catch(function() {
-alert("Audio konnte für diesen Rezitator gerade nicht geladen werden.");
-stopAudio();
-});
-currentAudio.onended = function() { stopAudio(); };
-}
-function toggleAyahMemorized(surahNum, ayahNum) {
-const key = surahNum + ":" + ayahNum;
-if (memorizedAyahs[key]) {
-delete memorizedAyahs[key];
-} else {
-memorizedAyahs[key] = true;
-}
-const card = document.getElementById("card-" + surahNum + "-" + ayahNum);
-const btn = document.getElementById("check-" + surahNum + "-" + ayahNum);
-const isMem = !!memorizedAyahs[key];
-if (card) card.classList.toggle("memorized", isMem);
-if (btn) btn.classList.toggle("checked", isMem);
-saveMemorized();
-}
-async function openSurah(surahNum) {
-stopAudio();
-switchView("surah");
-const container = document.getElementById("surahDetailContent");
-const meta = SURAHS.find(function(s) { return s.n === surahNum; });
-container.innerHTML = 'Lade Sure ' + meta.ar + ' …';
-try {
-        const apiUrl = "https://" + "api.alquran.cloud/v1/surah/" + surahNum + "/editions/quran-uthmani,en.transliteration,de.bubenheim";
-const res = await fetch(apiUrl);
-const json = await res.json();
-const arAyahs = json.data[0].ayahs;
-const trAyahs = json.data[1].ayahs;
-const deAyahs = json.data[2].ayahs;
-const showBasmalah = surahNum !== 1 && surahNum !== 9;
-let html = '' +
-'' + meta.n + '. ' + meta.ar + '' +
-'' + meta.de + ' • ' + meta.ayahs + ' Verse' +
-(showBasmalah ? 'بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِBismillahi r-rahmani r-rahim' : '') +
-'';
-arAyahs.forEach(function(ayah, idx) {
-const numInSurah = ayah.numberInSurah;
-const key = surahNum + ":" + numInSurah;
-const isMem = !!memorizedAyahs[key];
-let arText = ayah.text;
-if (showBasmalah && numInSurah === 1) {
-arText = arText.replace(/^بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ\s*/, "");
-}
-html += '<div class="ayah-card ' + (isMem ? "memorized" : "") + '" id="card-' + surahNum + '-' + numInSurah + '">' +
-'' +
-'' +
-'' + surahNum + ':' + numInSurah + '' +
-'▶ Anhören' +
-'' +
-'<button class="check-circle-btn ' + (isMem ? "checked" : "") + '" id="check-' + surahNum + '-' + numInSurah + '" onclick="toggleAyahMemorized(' + surahNum + ', ' + numInSurah + ')">✓' +
-'' +
-'' + arText + '' +
-'<div class="ayah-translit ' + (settings.showTranslit ? "" : "hidden-element") + '">' + trAyahs[idx].text + '' +
-'<div class="ayah-trans ' + (settings.showTrans ? "" : "hidden-element") + '">' + deAyahs[idx].text + '' +
-'';
-});
-container.innerHTML = html;
-} catch (err) {
-container.innerHTML = 'Fehler beim Laden der Sure. Bitte prüfe deine Internetverbindung.';
-}
-}
-document.getElementById("startCourseBtn").addEventListener("click", function() {
-document.getElementById("courseIntroCard").classList.add("hidden-element");
-document.getElementById("courseMainArea").classList.remove("hidden-element");
-updateCourseProgress();
-});
-function updateCourseProgress() {
-const completedCount = SURAHS.filter(function(s) { return isSurahCompleted(s); }).length;
-const pct = Math.round((completedCount / 114) * 100);
-document.getElementById("courseProgressText").textContent = completedCount + " / 114 Suren gelernt";
-document.getElementById("courseProgressBar").style.width = pct + "%";
-const nextSurahNum = COURSE_ORDER.find(function(n) {
-const found = SURAHS.find(function(s) { return s.n === n; });
-return !isSurahCompleted(found);
-}) || 1;
-const nextMeta = SURAHS.find(function(s) { return s.n === nextSurahNum; });
-document.getElementById("courseNextStepText").textContent = "Empfohlen: Sure " + nextMeta.ar + " (" + nextMeta.n + ")";
-const recGrid = document.getElementById("recommendedSurahsGrid");
-recGrid.innerHTML = COURSE_ORDER.map(function(n) {
-const s = SURAHS.find(function(item) { return item.n === n; });
-const done = isSurahCompleted(s);
-return '<button class="surah-btn ' + (done ? "completed" : "") + '" onclick="openSurah(' + s.n + ')">' +
-'' + s.n + '' +
-(done ? '✓' : '') +
-'' + s.ar + '' +
-'' + s.de + '' +
-'';
-}).join("");
-}
-function renderReciters() {
-const list = document.getElementById("recitersList");
-list.innerHTML = RECITERS.map(function(r) {
-return '' +
-'' + r.name + '' +
-'' + r.bio + '' +
-'' +
-(settings.reciter === r.id ? '✓ Aktuell ausgewählt' : 'Als Standard wählen') +
-'' +
-'';
-}).join("");
-}
-function selectReciter(id) {
-settings.reciter = id;
-document.getElementById("reciterSelect").value = id;
-saveSettings();
-renderReciters();
-}
-function initSettings() {
-const reciterSelect = document.getElementById("reciterSelect");
-const arabicSlider = document.getElementById("arabicSizeSlider");
-const latinSlider = document.getElementById("latinSizeSlider");
-const toggleTranslit = document.getElementById("toggleTranslit");
-const toggleTrans = document.getElementById("toggleTrans");
-reciterSelect.value = settings.reciter;
-arabicSlider.value = settings.arabicSize;
-latinSlider.value = settings.latinSize;
-document.getElementById("arabicSizeVal").textContent = settings.arabicSize;
-document.getElementById("latinSizeVal").textContent = settings.latinSize;
-toggleTranslit.checked = settings.showTranslit;
-toggleTrans.checked = settings.showTrans;
-reciterSelect.addEventListener("change", function(e) {
-settings.reciter = e.target.value;
-saveSettings();
-renderReciters();
-});
-arabicSlider.addEventListener("input", function(e) {
-settings.arabicSize = e.target.value;
-document.getElementById("arabicSizeVal").textContent = e.target.value;
-saveSettings();
-});
-latinSlider.addEventListener("input", function(e) {
-settings.latinSize = e.target.value;
-document.getElementById("latinSizeVal").textContent = e.target.value;
-saveSettings();
-});
-toggleTranslit.addEventListener("change", function(e) {
-settings.showTranslit = e.target.checked;
-saveSettings();
-});
-toggleTrans.addEventListener("change", function(e) {
-settings.showTrans = e.target.checked;
-saveSettings();
-});
-saveSettings();
-}
-initSettings();
-renderSurahGrid();
-renderReciters();
-updateCourseProgress();
-
-
-</script>
-</body>
-</html>
-    .nav-item {
-      width: 100%;
-      text-align: left;
-      background: transparent;
-      border: none;
-      padding: 13px 16px;
-      border-radius: 12px;
-      font-family: Georgia, serif;
-      font-size: 0.98rem;
-      font-weight: 600;
-      color: var(--forest-sage);
-      cursor: pointer;
-    }
-
-    .nav-item:hover { background: var(--sage-mist); color: var(--forest-deep); }
-    .nav-item.active { background: var(--sage-green); color: var(--bg-ivory); }
-
-    .container { max-width: 980px; margin: 0 auto; padding: 84px 20px 80px; }
-
-    .view { display: none; }
-    .view.active { display: block; }
-
-    .hero { text-align: center; margin-bottom: 40px; }
-
-    .hero-title {
-      font-size: clamp(2.5rem, 6vw, 4rem);
-      font-weight: 700;
-      color: var(--forest-deep);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-bottom: 24px;
-    }
-
-    .hero-verse-box {
-      max-width: 720px;
-      margin: 0 auto;
-      background: var(--bg-ivory-glass);
-      border: 1px solid var(--border-soft);
-      border-radius: 18px;
-      padding: 26px 28px;
-      box-shadow: var(--shadow-soft);
-    }
-
-    .hero-verse-arabic {
-      font-family: 'Amiri', 'Traditional Arabic', serif;
-      font-size: clamp(1.7rem, 3.5vw, 2.3rem);
-      color: var(--forest-deep);
-      direction: rtl;
-      margin-bottom: 10px;
-      line-height: 2;
-    }
-
-    .hero-verse-translit { font-style: italic; font-size: 1.05rem; color: var(--moss-green); margin-bottom: 8px; }
-    .hero-verse-trans { font-size: 1.02rem; color: var(--forest-sage); }
-    .hero-verse-ref { display: inline-block; margin-top: 8px; font-size: 0.85rem; color: var(--moss-green); }
-
-    .search-wrap { max-width: 520px; margin: 0 auto 26px; }
-
-    .search-input {
-      width: 100%;
-      padding: 13px 18px;
-      border-radius: 14px;
-      border: 1px solid var(--border-soft);
-      background: var(--bg-ivory-glass);
-      font-family: Georgia, serif;
-      font-size: 0.98rem;
-      color: var(--forest-deep);
-      outline: none;
-    }
-
-    .surah-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-
-    .surah-btn {
-      background: var(--sage-green);
-      color: var(--bg-ivory);
-      border: 1px solid rgba(79, 92, 78, 0.18);
-      border-radius: 14px;
-      padding: 18px 14px;
-      text-align: center;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      min-height: 92px;
-      transition: background 0.2s ease, transform 0.2s ease;
-    }
-
-    .surah-btn:hover { background: var(--moss-green); transform: translateY(-2px); }
-    .surah-btn.completed { background: var(--forest-sage); }
-
-    .surah-num { position: absolute; top: 9px; left: 12px; font-size: 0.78rem; opacity: 0.88; }
-    .surah-done-badge { position: absolute; top: 9px; right: 12px; font-size: 0.88rem; }
-
-    .surah-latin { font-weight: 700; font-size: clamp(0.92rem, 1.8vw, 1.15rem); letter-spacing: 0.03em; margin-bottom: 4px; }
-    .surah-german { font-size: clamp(0.75rem, 1.3vw, 0.86rem); opacity: 0.92; }
-
-    .back-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--bg-ivory-glass);
-      border: 1px solid var(--border-soft);
-      color: var(--forest-sage);
-      padding: 10px 18px;
-      border-radius: 12px;
-      font-family: Georgia, serif;
-      font-size: 0.92rem;
-      font-weight: 600;
-      cursor: pointer;
-      margin-bottom: 24px;
-    }
-
-    .surah-header-card {
-      background: var(--bg-ivory-glass);
-      border: 1px solid var(--border-soft);
-      border-radius: 20px;
-      padding: 30px 24px;
-      text-align: center;
-      margin-bottom: 26px;
-      box-shadow: var(--shadow-soft);
-    }
-
-    .surah-header-title { font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 700; color: var(--forest-deep); }
-    .surah-header-sub { font-size: 1rem; color: var(--moss-green); margin-top: 6px; }
-
-    .basmalah-block { margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--border-soft); }
-    .basmalah-arabic { font-family: 'Amiri', 'Traditional Arabic', serif; font-size: clamp(1.8rem, 4vw, 2.4rem); color: var(--forest-deep); direction: rtl; line-height: 2; }
-    .basmalah-translit { font-style: italic; font-size: 1rem; color: var(--moss-green); }
-
-    .ayah-card {
-      background: var(--bg-ivory-glass);
-      border: 1px solid var(--border-soft);
-      border-radius: 18px;
-      padding: 22px 24px;
-      margin-bottom: 16px;
-      box-shadow: var(--shadow-soft);
-    }
-
-    .ayah-card.playing-card { border-color: var(--sage-highlight); box-shadow: 0 10px 30px rgba(143, 161, 138, 0.25); }
-    .ayah-card.memorized { border-color: var(--sage-green); background: rgba(215, 222, 212, 0.48); }
-
-    .ayah-top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 10px; }
-    .ayah-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-
-    .ayah-badge { font-size: 0.85rem; font-weight: 700; color: var(--forest-sage); background: var(--sage-mist); padding: 5px 12px; border-radius: 10px; }
-
-    .icon-pill-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--sage-green);
-      color: var(--bg-ivory);
-      border: none;
-      border-radius: 10px;
-      padding: 7px 14px;
-      font-family: Georgia, serif;
-      font-size: 0.88rem;
-      cursor: pointer;
-    }
-
-    .icon-pill-btn.active { background: var(--forest-deep); }
-
-    .check-circle-btn {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      border: 2px solid var(--forest-sage);
-      background: transparent;
-      color: transparent;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      font-size: 0.95rem;
-    }
-
-    .check-circle-btn.checked { background: var(--sage-green); border-color: var(--sage-green); color: var(--bg-ivory); }
-
-    .ayah-translit { font-style: italic; font-size: var(--latin-size); color: var(--moss-green); margin-top: 12px; }
-    .ayah-trans { font-size: var(--latin-size); color: var(--forest-sage); margin-top: 8px; }
-    .hidden-element { display: none !important; }
-
-    .section-heading { font-size: clamp(2rem, 4.5vw, 2.8rem); font-weight: 700; color: var(--forest-deep); text-align: center; margin-bottom: 24px; }
+    .section-heading { font-family: 'Cinzel', serif; font-size: clamp(2rem, 4.5vw, 2.8rem); font-weight: 700; color: var(--forest-deep); text-align: center; margin-bottom: 24px; }
 
     .course-intro-card, .settings-panel, .info-card, .reciter-card, .course-progress-wrap {
       background: var(--bg-ivory-glass);
@@ -1094,7 +345,7 @@ updateCourseProgress();
     .course-intro-text { font-size: 1.08rem; margin-bottom: 28px; }
 
     .primary-aesthetic-btn {
-      font-family: Georgia, serif;
+      font-family: 'Cinzel', serif;
       font-weight: 700;
       font-size: 1.05rem;
       background: var(--sage-green);
@@ -1110,10 +361,10 @@ updateCourseProgress();
     .progress-bar-fill { height: 100%; background: var(--sage-green); width: 0%; transition: width 0.35s ease; }
 
     .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
-    .info-card h3, .reciter-name, .setting-label { color: var(--forest-deep); margin-bottom: 10px; font-size: 1.15rem; }
+    .info-card h3, .reciter-name, .setting-label { font-family: 'Cinzel', serif; color: var(--forest-deep); margin-bottom: 10px; font-size: 1.15rem; }
 
     .setting-row { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; gap: 12px; }
-    select.aesthetic-select { width: 100%; padding: 11px; border-radius: 12px; border: 1px solid var(--border-soft); background: var(--bg-ivory); color: var(--forest-deep); font-family: Georgia, serif; font-size: 0.98rem; }
+    select.aesthetic-select { width: 100%; padding: 11px; border-radius: 12px; border: 1px solid var(--border-soft); background: var(--bg-ivory); color: var(--forest-deep); font-family: 'Playfair Display', Georgia, serif; font-size: 0.98rem; }
     .loader { text-align: center; padding: 40px 20px; font-style: italic; color: var(--moss-green); }
 
     @media (max-width: 720px) {
@@ -1148,13 +399,15 @@ updateCourseProgress();
 
   <main class="container">
     <section id="view-home" class="view active">
-      <div class="hero">
-        <h1 class="hero-title">Bismillah</h1>
-        <div class="hero-verse-box">
-          <div class="hero-verse-arabic">ٱقْرَأْ بِٱسْمِ رَبِّكَ ٱلَّذِى خَلَقَ</div>
-          <div class="hero-verse-translit">Iqra bismi Rabbika alladhi khalaq</div>
-          <div class="hero-verse-trans">„Lies im Namen deines Herrn, Der erschaffen hat,“</div>
-          <span class="hero-verse-ref">Sure Al-'Alaq (96:1)</span>
+      <div class="home-hero-bg">
+        <div class="hero">
+          <h1 class="hero-title">Bismillah</h1>
+          <div class="hero-verse-box">
+            <div class="hero-verse-arabic">ٱقْرَأْ بِٱسْمِ رَبِّكَ ٱلَّذِى خَلَقَ</div>
+            <div class="hero-verse-translit">Iqra bismi Rabbika alladhi khalaq</div>
+            <div class="hero-verse-trans">„Lies im Namen deines Herrn, Der erschaffen hat,“</div>
+            <span class="hero-verse-ref">Sure Al-'Alaq (96:1)</span>
+          </div>
         </div>
       </div>
 
@@ -1194,7 +447,7 @@ updateCourseProgress();
         </div>
 
         <div class="course-intro-card">
-          <h3 style="color: var(--forest-deep); margin-bottom: 10px;">Empfohlener Lernpfad (Start mit Juz Amma)</h3>
+          <h3 style="font-family: 'Cinzel', serif; color: var(--forest-deep); margin-bottom: 10px;">Empfohlener Lernpfad (Start mit Juz Amma)</h3>
           <p style="margin-bottom: 22px; font-size: 0.98rem;">
             Wähle die nächste empfohlene Sure für deinen Hifdh-Weg. Markiere in der Suren-Ansicht jeden Vers mit dem Häkchen als gelernt, um deinen Fortschritt hier automatisch zu verfolgen.
           </p>
@@ -1274,14 +527,17 @@ updateCourseProgress();
         </div>
         <div class="info-card">
           <h3>Quellen &amp; Daten</h3>
-          <p>Die arabischen Korantexte, Lautschriften, deutschen Übersetzungen (Bubenheim &amp; Elyas) sowie die Audio-Rezitationen werden über die offene Al-Quran Cloud API bereitgestellt.</p>
+          <p>Die arabischen Korantexte, Lautschriften, deutschen Übersetzungen (Bubenheim &amp; Elyas) sowie die Audio-Rezitationen werden über die offene Al-Quran Cloud API bereitgestellt. Alle Propheten- und Personennamen sowie arabischen Einzelbuchstaben im Surenverzeichnis werden bewusst in ihrer arabischen Originalform ohne zusätzliche Übersetzung belassen.</p>
+        </div>
+        <div class="info-card">
+          <h3>Bildnachweis</h3>
+          <p>Hintergrundbild der Startseite (Nahaufnahme einer aufgeschlagenen Koran-Seite): Bereitgestellt durch den Projektinhaber / freie Koran-Fotografie (bg.jpg).</p>
         </div>
       </div>
     </section>
   </main>
 
   <script>
-
     const SURAHS = [
       { n: 1, ar: "Al-Fatiha", de: "Die Eröffnung", ayahs: 7 },
       { n: 2, ar: "Al-Baqara", de: "Die Kuh", ayahs: 286 },
@@ -1292,17 +548,17 @@ updateCourseProgress();
       { n: 7, ar: "Al-A'raf", de: "Die Höhen", ayahs: 206 },
       { n: 8, ar: "Al-Anfal", de: "Die Beute", ayahs: 75 },
       { n: 9, ar: "At-Tawba", de: "Die Reue", ayahs: 129 },
-      { n: 10, ar: "Yunus", de: "Yunus", ayahs: 109 },
-      { n: 11, ar: "Hud", de: "Hud", ayahs: 123 },
-      { n: 12, ar: "Yusuf", de: "Yusuf", ayahs: 111 },
+      { n: 10, ar: "Yunus", de: "", ayahs: 109 },
+      { n: 11, ar: "Hud", de: "", ayahs: 123 },
+      { n: 12, ar: "Yusuf", de: "", ayahs: 111 },
       { n: 13, ar: "Ar-Ra'd", de: "Der Donner", ayahs: 43 },
-      { n: 14, ar: "Ibrahim", de: "Ibrahim", ayahs: 52 },
-      { n: 15, ar: "Al-Hijr", de: "Al-Hijr", ayahs: 99 },
+      { n: 14, ar: "Ibrahim", de: "", ayahs: 52 },
+      { n: 15, ar: "Al-Hijr", de: "", ayahs: 99 },
       { n: 16, ar: "An-Nahl", de: "Die Biene", ayahs: 128 },
       { n: 17, ar: "Al-Isra", de: "Die Nachtreise", ayahs: 111 },
       { n: 18, ar: "Al-Kahf", de: "Die Höhle", ayahs: 110 },
-      { n: 19, ar: "Maryam", de: "Maryam", ayahs: 98 },
-      { n: 20, ar: "Ta-Ha", de: "Ta-Ha", ayahs: 135 },
+      { n: 19, ar: "Maryam", de: "", ayahs: 98 },
+      { n: 20, ar: "Ta-Ha", de: "", ayahs: 135 },
       { n: 21, ar: "Al-Anbiya", de: "Die Propheten", ayahs: 112 },
       { n: 22, ar: "Al-Hajj", de: "Die Pilgerfahrt", ayahs: 78 },
       { n: 23, ar: "Al-Mu'minun", de: "Die Gläubigen", ayahs: 118 },
@@ -1313,14 +569,14 @@ updateCourseProgress();
       { n: 28, ar: "Al-Qasas", de: "Die Geschichten", ayahs: 88 },
       { n: 29, ar: "Al-'Ankabut", de: "Die Spinne", ayahs: 69 },
       { n: 30, ar: "Ar-Rum", de: "Die Römer", ayahs: 60 },
-      { n: 31, ar: "Luqman", de: "Luqman", ayahs: 34 },
+      { n: 31, ar: "Luqman", de: "", ayahs: 34 },
       { n: 32, ar: "As-Sajda", de: "Die Niederwerfung", ayahs: 30 },
       { n: 33, ar: "Al-Ahzab", de: "Die Verbündeten", ayahs: 73 },
-      { n: 34, ar: "Saba", de: "Saba", ayahs: 54 },
+      { n: 34, ar: "Saba", de: "", ayahs: 54 },
       { n: 35, ar: "Fatir", de: "Der Schöpfer", ayahs: 45 },
-      { n: 36, ar: "Ya-Sin", de: "Ya-Sin", ayahs: 83 },
+      { n: 36, ar: "Ya-Sin", de: "", ayahs: 83 },
       { n: 37, ar: "As-Saffat", de: "Die in Reihen Stehenden", ayahs: 182 },
-      { n: 38, ar: "Sad", de: "Sad", ayahs: 88 },
+      { n: 38, ar: "Sad", de: "", ayahs: 88 },
       { n: 39, ar: "Az-Zumar", de: "Die Scharen", ayahs: 75 },
       { n: 40, ar: "Ghafir", de: "Der Vergebende", ayahs: 85 },
       { n: 41, ar: "Fussilat", de: "Ausführlich dargelegt", ayahs: 54 },
@@ -1329,10 +585,10 @@ updateCourseProgress();
       { n: 44, ar: "Ad-Dukhan", de: "Der Rauch", ayahs: 59 },
       { n: 45, ar: "Al-Jathiya", de: "Das Knieen", ayahs: 37 },
       { n: 46, ar: "Al-Ahqaf", de: "Die Sanddünen", ayahs: 35 },
-      { n: 47, ar: "Muhammad", de: "Muhammad", ayahs: 38 },
+      { n: 47, ar: "Muhammad", de: "", ayahs: 38 },
       { n: 48, ar: "Al-Fath", de: "Der deutliche Erfolg", ayahs: 29 },
       { n: 49, ar: "Al-Hujurat", de: "Die Gemächer", ayahs: 18 },
-      { n: 50, ar: "Qaf", de: "Qaf", ayahs: 45 },
+      { n: 50, ar: "Qaf", de: "", ayahs: 45 },
       { n: 51, ar: "Adh-Dhariyat", de: "Die Aufwirbelnden", ayahs: 60 },
       { n: 52, ar: "At-Tur", de: "Der Berg", ayahs: 49 },
       { n: 53, ar: "An-Najm", de: "Der Stern", ayahs: 62 },
@@ -1353,7 +609,7 @@ updateCourseProgress();
       { n: 68, ar: "Al-Qalam", de: "Das Schreibrohr", ayahs: 52 },
       { n: 69, ar: "Al-Haqqa", de: "Die Wahrheit", ayahs: 52 },
       { n: 70, ar: "Al-Ma'arij", de: "Die Aufstiegswege", ayahs: 44 },
-      { n: 71, ar: "Nuh", de: "Nuh", ayahs: 28 },
+      { n: 71, ar: "Nuh", de: "", ayahs: 28 },
       { n: 72, ar: "Al-Jinn", de: "Die Jinn", ayahs: 28 },
       { n: 73, ar: "Al-Muzzammil", de: "Der Eingehüllte", ayahs: 20 },
       { n: 74, ar: "Al-Muddaththir", de: "Der Bedeckte", ayahs: 56 },
@@ -1388,7 +644,7 @@ updateCourseProgress();
       { n: 103, ar: "Al-'Asr", de: "Das Zeitalter", ayahs: 3 },
       { n: 104, ar: "Al-Humaza", de: "Der Stichler", ayahs: 9 },
       { n: 105, ar: "Al-Fil", de: "Der Elefant", ayahs: 5 },
-      { n: 106, ar: "Quraysh", de: "Quraysh", ayahs: 4 },
+      { n: 106, ar: "Quraysh", de: "", ayahs: 4 },
       { n: 107, ar: "Al-Ma'un", de: "Die Hilfeleistung", ayahs: 7 },
       { n: 108, ar: "Al-Kawthar", de: "Die Fülle", ayahs: 3 },
       { n: 109, ar: "Al-Kafirun", de: "Die Ungläubigen", ayahs: 6 },
@@ -1406,7 +662,7 @@ updateCourseProgress();
       { id: "ar.mahermuaiqly", name: "Maher Al-Muaiqly", bio: "Imam der Heiligen Moschee in Mekka mit gleichmäßigem, ruhigem Rhythmus." }
     ];
 
-    const COURSE_ORDER =;
+    const COURSE_ORDER = new Array(1, 114, 113, 112, 111, 110, 109, 108, 107, 106, 105, 104, 103, 102, 101, 100, 99, 98, 97);
 
     let memorizedAyahs = JSON.parse(localStorage.getItem("hifdh_memorized") || "{}");
     let settings = JSON.parse(localStorage.getItem("hifdh_settings") || '{"reciter":"ar.husary","arabicSize":28,"latinSize":16,"showTranslit":true,"showTrans":true}');
@@ -1475,7 +731,7 @@ updateCourseProgress();
       const query = filter.trim().toLowerCase();
       const filtered = SURAHS.filter(function(s) {
         return s.ar.toLowerCase().includes(query) ||
-               s.de.toLowerCase().includes(query) ||
+               (s.de && s.de.toLowerCase().includes(query)) ||
                String(s.n) === query;
       });
 
@@ -1486,11 +742,12 @@ updateCourseProgress();
 
       grid.innerHTML = filtered.map(function(s) {
         const done = isSurahCompleted(s);
+        const subHtml = s.de ? '<div class="surah-german">' + s.de + '</div>' : '';
         return '<button class="surah-btn ' + (done ? "completed" : "") + '" onclick="openSurah(' + s.n + ')">' +
           '<span class="surah-num">' + s.n + '</span>' +
           (done ? '<span class="surah-done-badge">&#10003;</span>' : '') +
           '<div class="surah-latin">' + s.ar + '</div>' +
-          '<div class="surah-german">' + s.de + '</div>' +
+          subHtml +
         '</button>';
       }).join("");
     }
@@ -1522,7 +779,7 @@ updateCourseProgress();
       if (card) card.classList.add("playing-card");
 
       const globalAyahNumber = btnEl.dataset.global;
-      const url = "https://islamic.network" + settings.reciter + "/" + globalAyahNumber + ".mp3";
+      const url = "https://" + "cdn.islamic.network/quran/audio/128/" + settings.reciter + "/" + globalAyahNumber + ".mp3";
       currentAudio = new Audio(url);
       currentAudio.play().catch(function() {
         alert("Audio konnte für diesen Rezitator gerade nicht geladen werden.");
@@ -1554,7 +811,7 @@ updateCourseProgress();
       container.innerHTML = '<div class="loader">Lade Sure ' + meta.ar + ' …</div>';
 
       try {
-        const apiUrl = "https://alquran.cloud" + surahNum + "/editions/quran-uthmani,en.transliteration,de.bubenheim";
+        const apiUrl = "https://" + "api.alquran.cloud/v1/surah/" + surahNum + "/editions/quran-uthmani,en.transliteration,de.bubenheim";
         const res = await fetch(apiUrl);
         const json = await res.json();
         const arAyahs = json.data[0].ayahs;
@@ -1562,10 +819,11 @@ updateCourseProgress();
         const deAyahs = json.data[2].ayahs;
 
         const showBasmalah = surahNum !== 1 && surahNum !== 9;
+        const subTitle = meta.de ? (meta.de + ' &bull; ' + meta.ayahs + ' Verse') : (meta.ayahs + ' Verse');
 
         let html = '<div class="surah-header-card">' +
           '<h2 class="surah-header-title">' + meta.n + '. ' + meta.ar + '</h2>' +
-          '<div class="surah-header-sub">' + meta.de + ' &bull; ' + meta.ayahs + ' Verse</div>' +
+          '<div class="surah-header-sub">' + subTitle + '</div>' +
           (showBasmalah ? '<div class="basmalah-block"><div class="basmalah-arabic">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div><div class="basmalah-translit">Bismillahi r-rahmani r-rahim</div></div>' : '') +
         '</div>';
 
@@ -1622,11 +880,12 @@ updateCourseProgress();
       recGrid.innerHTML = COURSE_ORDER.map(function(n) {
         const s = SURAHS.find(function(item) { return item.n === n; });
         const done = isSurahCompleted(s);
+        const subHtml = s.de ? '<div class="surah-german">' + s.de + '</div>' : '';
         return '<button class="surah-btn ' + (done ? "completed" : "") + '" onclick="openSurah(' + s.n + ')">' +
           '<span class="surah-num">' + s.n + '</span>' +
           (done ? '<span class="surah-done-badge">&#10003;</span>' : '') +
           '<div class="surah-latin">' + s.ar + '</div>' +
-          '<div class="surah-german">' + s.de + '</div>' +
+          subHtml +
         '</button>';
       }).join("");
     }
