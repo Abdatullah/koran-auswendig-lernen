@@ -484,7 +484,8 @@ input[type="checkbox"] { accent-color: var(--cedar-brown); width: 18px; height: 
 @media (max-width: 720px) {
 .surah-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
 .surah-btn { padding: 14px 8px; min-height: 82px; }
-}
+}   
+</style>
     </head>
 <body>
   <button class="menu-btn" id="menuBtn" aria-label="Menü öffnen">
@@ -865,6 +866,210 @@ sampleUrl: "mp3quran.net",
 ayahAudioType: "surah_fallback",
 surahServer: "mp3quran.net"
 }
+          const COURSE_ORDER = [
+      1, 114, 113, 112, 111, 110, 109, 108, 107, 106, 105, 104, 103, 102, 101, 100, 99, 98, 97,
+      96, 95, 94, 93, 92, 91, 90, 89, 88, 87, 86, 85, 84, 83, 82, 81, 80, 79, 78
+    ];
+
+    let memorizedAyahs = JSON.parse(localStorage.getItem("hifdh_memorized") || "{}");
+    let settings = JSON.parse(localStorage.getItem("hifdh_settings") || "null") || {
+      reciter: "abu_bakr_ash_shatri",
+      translation: "de.bubenheim",
+      arabicSize: 28,
+      latinSize: 16,
+      showTranslit: true,
+      showTrans: true
+    };
+
+    if (!RECITERS.some(function (r) { return r.id === settings.reciter; })) {
+      settings.reciter = "abu_bakr_ash_shatri";
+    }
+    if (!settings.translation) {
+      settings.translation = "de.bubenheim";
+    }
+
+    let currentAudio = null;
+    let currentPlayingKey = null;
+    let activeSurahNum = null;
+    const wbwCache = {};
+
+    function saveSettings() {
+      localStorage.setItem("hifdh_settings", JSON.stringify(settings));
+      document.documentElement.style.setProperty("--arabic-size", settings.arabicSize + "px");
+      document.documentElement.style.setProperty("--latin-size", settings.latinSize + "px");
+      document.querySelectorAll(".ayah-translit").forEach(function (el) {
+        el.classList.toggle("hidden-element", !settings.showTranslit);
+      });
+      document.querySelectorAll(".ayah-trans").forEach(function (el) {
+        el.classList.toggle("hidden-element", !settings.showTrans);
+      });
+    }
+
+    function saveMemorized() {
+      localStorage.setItem("hifdh_memorized", JSON.stringify(memorizedAyahs));
+      renderSurahGrid(document.getElementById("surahSearch").value);
+      updateCourseProgress();
+    }
+
+    function isSurahCompleted(surahObj) {
+      for (let i = 1; i <= surahObj.ayahs; i++) {
+        if (!memorizedAyahs[surahObj.n + ":" + i]) return false;
+      }
+      return true;
+    }
+
+    const drawer = document.getElementById("drawer");
+    const backdrop = document.getElementById("drawerBackdrop");
+
+    function toggleDrawer(open) {
+      drawer.classList.toggle("open", open);
+      backdrop.classList.toggle("open", open);
+    }
+
+    document.getElementById("menuBtn").addEventListener("click", function () { toggleDrawer(true); });
+    document.getElementById("drawerClose").addEventListener("click", function () { toggleDrawer(false); });
+    backdrop.addEventListener("click", function () { toggleDrawer(false); });
+
+    function switchView(viewName) {
+      document.querySelectorAll(".view").forEach(function (v) { v.classList.remove("active"); });
+      document.getElementById("view-" + viewName).classList.add("active");
+      document.querySelectorAll(".nav-item").forEach(function (btn) {
+        btn.classList.toggle("active", btn.dataset.view === viewName);
+      });
+      toggleDrawer(false);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.querySelectorAll(".nav-item").forEach(function (btn) {
+      btn.addEventListener("click", function () { switchView(btn.dataset.view); });
+    });
+
+    document.getElementById("backToHomeBtn").addEventListener("click", function () {
+      stopAudio();
+      activeSurahNum = null;
+      switchView("home");
+    });
+
+    function renderSurahGrid(filter) {
+      filter = filter || "";
+      const grid = document.getElementById("surahGrid");
+      const query = filter.trim().toLowerCase();
+      const filtered = SURAHS.filter(function (s) {
+        return s.ar.toLowerCase().includes(query) ||
+          (s.de && s.de.toLowerCase().includes(query)) ||
+          String(s.n) === query;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '<div class="loader" style="grid-column: 1 / -1;">Keine passende Sure gefunden.</div>';
+        return;
+      }
+
+      grid.innerHTML = filtered.map(function (s) {
+        const done = isSurahCompleted(s);
+        const subHtml = s.de ? '<div class="surah-german">' + s.de + '</div>' : '';
+        return '<button class="surah-btn' + (done ? ' completed' : '') + '" onclick="openSurah(' + s.n + ')">' +
+          '<span class="surah-num">' + s.n + '</span>' +
+          (done ? '<span class="surah-done-badge">&#10003;</span>' : '') +
+          '<div class="surah-latin">' + s.ar + '</div>' +
+          subHtml +
+          '</button>';
+      }).join("");
+    }
+
+    document.getElementById("surahSearch").addEventListener("input", function (e) {
+      renderSurahGrid(e.target.value);
+    });
+
+    function stopAudio() {
+      if (currentAudio) {
+        currentAudio.pause();
+        currentAudio = null;
+      }
+      document.querySelectorAll(".icon-pill-btn").forEach(function (b) { b.classList.remove("active"); });
+      document.querySelectorAll(".ayah-card").forEach(function (c) { c.classList.remove("playing-card"); });
+      currentPlayingKey = null;
+    }
+
+    function pad3(num) {
+      return String(num).padStart(3, "0");
+    }
+
+    function playAyahAudio(surahNum, ayahNum, btnEl) {
+      const key = surahNum + ":" + ayahNum;
+      if (currentPlayingKey === key) {
+        stopAudio();
+        return;
+      }
+      stopAudio();
+      currentPlayingKey = key;
+      btnEl.classList.add("active");
+      const card = document.getElementById("card-" + surahNum + "-" + ayahNum);
+      if (card) card.classList.add("playing-card");
+
+      const reciterObj = RECITERS.find(function (r) { return r.id === settings.reciter; }) || RECITERS[0];
+      let primaryUrl = "";
+      const fallbackUrl = "https://everyayah.com" + pad3(surahNum) + pad3(ayahNum) + ".mp3";
+
+      if (reciterObj.ayahAudioType === "everyayah") {
+        primaryUrl = "https://everyayah.com" + reciterObj.everyAyahFolder + "/" + pad3(surahNum) + pad3(ayahNum) + ".mp3";
+      } else {
+        primaryUrl = reciterObj.surahServer + pad3(surahNum) + ".mp3";
+      }
+
+      currentAudio = new Audio(primaryUrl);
+      currentAudio.play().catch(function () {
+        if (primaryUrl !== fallbackUrl) {
+          currentAudio = new Audio(fallbackUrl);
+          currentAudio.play().catch(function () {
+            alert("Audio konnte für diesen Rezitator gerade nicht geladen werden.");
+            stopAudio();
+          });
+          currentAudio.onended = function () { stopAudio(); };
+        } else {
+          alert("Audio konnte für diesen Rezitator gerade nicht geladen werden.");
+          stopAudio();
+        }
+      });
+      currentAudio.onended = function () { stopAudio(); };
+    }
+
+    function playReciterSample(reciterId, btnEl) {
+      const key = "sample:" + reciterId;
+      if (currentPlayingKey === key) {
+        stopAudio();
+        return;
+      }
+      stopAudio();
+      currentPlayingKey = key;
+      btnEl.classList.add("active");
+
+      const reciterObj = RECITERS.find(function (r) { return r.id === reciterId; });
+      if (!reciterObj) return;
+
+      currentAudio = new Audio(reciterObj.sampleUrl);
+      currentAudio.play().catch(function () {
+        alert("Das Hörbeispiel konnte gerade nicht geladen werden. Bitte prüfe deine Internetverbindung.");
+        stopAudio();
+      });
+      currentAudio.onended = function () { stopAudio(); };
+    }
+
+    function toggleAyahMemorized(surahNum, ayahNum) {
+      const key = surahNum + ":" + ayahNum;
+      if (memorizedAyahs[key]) {
+        delete memorizedAyahs[key];
+      } else {
+        memorizedAyahs[key] = true;
+      }
+      const card = document.getElementById("card-" + surahNum + "-" + ayahNum);
+      const btn = document.getElementById("check-" + surahNum + "-" + ayahNum);
+      const isMem = !!memorizedAyahs[key];
+      if (card) card.classList.toggle("memorized", isMem);
+      if (btn) btn.classList.toggle("checked", isMem);
+      saveMemorized();
+    }
+
 ];
           // Entfernt zuverlässig die Basmalah am Anfang von Vers 1 (bei Suren 2–114 außer Sure 9)
     function stripBasmalahFromFirstAyah(text) {
