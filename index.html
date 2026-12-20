@@ -636,7 +636,7 @@ const RECITERS = [
 { id: "ar.abdulbasitmurattal", name: "Abdul Basit Abdus-Samad", bio: "Meisterhafte Murattal-Rezitation mit unvergleichlicher Stimmkontrolle." },
 { id: "ar.mahermuaiqly", name: "Maher Al-Muaiqly", bio: "Imam der Heiligen Moschee in Mekka mit gleichmäßigem, ruhigem Rhythmus." }
 ];
-const COURSE_ORDER =;
+const COURSE_ORDER = new Array(1, 114, 113, 112, 111, 110, 109, 108, 107, 106, 105, 104, 103, 102, 101, 100, 99, 98, 97);
 let memorizedAyahs = JSON.parse(localStorage.getItem("hifdh_memorized") || "{}");
 let settings = JSON.parse(localStorage.getItem("hifdh_settings") || '{"reciter":"ar.husary","arabicSize":28,"latinSize":16,"showTranslit":true,"showTrans":true}');
 let currentAudio = null;
@@ -735,7 +735,7 @@ btnEl.classList.add("active");
 const card = document.getElementById("card-" + surahNum + "-" + ayahNum);
 if (card) card.classList.add("playing-card");
 const globalAyahNumber = btnEl.dataset.global;
-const url = "islamic.network" + settings.reciter + "/" + globalAyahNumber + ".mp3";
+      const url = "https://" + "cdn.islamic.network/quran/audio/128/" + settings.reciter + "/" + globalAyahNumber + ".mp3";
 currentAudio = new Audio(url);
 currentAudio.play().catch(function() {
 alert("Audio konnte für diesen Rezitator gerade nicht geladen werden.");
@@ -764,7 +764,7 @@ const container = document.getElementById("surahDetailContent");
 const meta = SURAHS.find(function(s) { return s.n === surahNum; });
 container.innerHTML = 'Lade Sure ' + meta.ar + ' …';
 try {
-const apiUrl = "alquran.cloud" + surahNum + "/editions/quran-uthmani,en.transliteration,de.bubenheim";
+        const apiUrl = "https://" + "api.alquran.cloud/v1/surah/" + surahNum + "/editions/quran-uthmani,en.transliteration,de.bubenheim";
 const res = await fetch(apiUrl);
 const json = await res.json();
 const arAyahs = json.data[0].ayahs;
