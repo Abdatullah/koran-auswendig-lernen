@@ -829,6 +829,8 @@ stroke-width: 2;
 stroke-linecap: round;
 stroke-linejoin: round;
 }
+  </style>
+</head>
 
 <body>
   <button class="menu-btn" id="menuBtn" aria-label="Menü öffnen">
@@ -1494,7 +1496,7 @@ const idx = (startIndex + attemptIdx) % RECITERS.length;
 const r = RECITERS[idx];
 const isFallback = idx !== startIndex;
 attemptIdx++;
-const url = "everyayah.com" + r.folder + "/" + pad3(surahNum) + pad3(ayahNum) + ".mp3";
+const url = P + "https://everyayah.com" + r.folder + "/" + pad3(surahNum) + pad3(ayahNum) + ".mp3";
 const audio = new Audio(url);
 currentAudio = audio;
 audio.addEventListener("loadedmetadata", function () {
@@ -1700,6 +1702,7 @@ applyArabicMaskState();
 
       try {
         const res = await fetch(P + "https://quran.com" + key + "?language=de&words=true&word_fields=text_uthmani,transliteration&word_translation_language=de");
+
         const data = await res.json();
         const words = (data.verse && data.verse.words ? data.verse.words : []).filter(function (w) { return w.char_type_name === "word"; });
 
@@ -1786,30 +1789,34 @@ applyArabicMaskState();
         '</div>';
       }).join("");
     }
-function toggleSampleAudio(reciterId, btnEl) {
-const key = "sample:" + reciterId;
-if (currentPlayingKey === key) {
-stopAudio();
-btnEl.innerHTML = "▶ Anhören";
-return;
-}
-stopAudio();
-document.querySelectorAll("#recitersList button").forEach(function (b) { b.innerHTML = "▶ Anhören"; });
-const reciter = RECITERS.find(function (r) { return r.id === reciterId; });
-currentPlayingKey = key;
-btnEl.innerHTML = "■ Stopp";
-currentAudio = new Audio(P + "https://everyayah.com" + reciter.folder + "/" + reciter.sampleFile);
-currentAudio.play().catch(function () {
-alert("Hörbeispiel konnte momentan nicht abgespielt werden.");
-btnEl.innerHTML = "▶ Anhören";
-currentPlayingKey = null;
-});
-currentAudio.onended = function () {
-btnEl.innerHTML = "▶ Anhören";
-currentPlayingKey = null;
-};
-}
-const reciterSelect = document.getElementById("reciterSelect");
+    function toggleSampleAudio(reciterId, btnEl) {
+      const key = "sample:" + reciterId;
+      if (currentPlayingKey === key) {
+        stopAudio();
+        btnEl.innerHTML = "&#9654; Anhören";
+        return;
+      }
+
+      stopAudio();
+      document.querySelectorAll("#recitersList button").forEach(function (b) { b.innerHTML = "&#9654; Anhören"; });
+
+      const reciter = RECITERS.find(function (r) { return r.id === reciterId; });
+      currentPlayingKey = key;
+      btnEl.innerHTML = "&#9632; Stopp";
+
+      const base = ["https:/", "everyayah.com", "data"].join("/");
+      currentAudio = new Audio(base + "/" + reciter.folder + "/" + reciter.sampleFile);
+      currentAudio.play().catch(function () {
+        alert("Hörbeispiel konnte momentan nicht abgespielt werden.");
+        btnEl.innerHTML = "&#9654; Anhören";
+        currentPlayingKey = null;
+      });
+      currentAudio.onended = function () {
+        btnEl.innerHTML = "&#9654; Anhören";
+        currentPlayingKey = null;
+      };
+    }
+
 const translationSelect = document.getElementById("translationSelect");
 const pauseDurationSelect = document.getElementById("pauseDurationSelect");
 const arabicSlider = document.getElementById("arabicSizeSlider");
