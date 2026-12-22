@@ -1090,6 +1090,20 @@ document.addEventListener('DOMContentLoaded', () => {
   drawCourse();
   initHome();
 });
+  function fillTexts() {
+  document.getElementById('welcomeSlot').innerHTML = 'DEIN BEGRÜSSUNGSTEXT';
+  document.getElementById('courseIntro').textContent = 'DEIN KURS-TEXT';
+  document.getElementById('imprintBody').innerHTML = 'DEIN IMPRESSUM-TEXT';
+  const tips = [
+    ['1. TITEL TIPP 1', 'TEXT TIPP 1'],
+    ['2. TITEL TIPP 2', 'TEXT TIPP 2'],
+    ['3. TITEL TIPP 3', 'TEXT TIPP 3'],
+    ['4. TITEL TIPP 4', 'TEXT TIPP 4']
+  ];
+  document.getElementById('tipsGrid').innerHTML = tips.map((t, i) => `<div class="tip-box"><div class="tip-badge">${i+1}</div><h3>${t[0]}</h3><p>${t[1]}</p></div>`).join('');
+}
+fillTexts();
+
 </script>
 </body>
 </html>
